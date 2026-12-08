@@ -5,13 +5,8 @@ const path = require('path');
 // Configuration constants
 const USERNAME = 'alvroble';
 const PR_FILTER_DATE = '2023-01-01'; // Only include PRs from this date onwards
-const SHOW_REPOSITORIES = [
-  'alvroble/seedsigner-os',
-  'alvroble/seedsigner',
-  'alvroble/pydnssec-prover',
-  'alvroble/SeedSigner-WorldMap',
-  'alvroble/embit',
-]; // Only show these repositories (set to [] to show all)
+// The Repositories section shows the repositories pinned on github.com/alvroble that alvroble owns.
+const PINNED_LIMIT = 6; // GitHub allows at most 6 pinned items
 const DATA_FILE = path.join(__dirname, '..', 'data', 'github_contributions.json');
 
 // Initialize Octokit
@@ -114,36 +109,48 @@ async function fetchRecentActivity() {
 
 async function fetchRepositories() {
   try {
-    const { data: repos } = await octokit.rest.repos.listForUser({
-      username: USERNAME,
-      per_page: 20,
-      sort: 'updated'
-    });
-
-    return repos
-      .filter(repo => {
-        // If SHOW_REPOSITORIES is empty, show all repositories
-        if (SHOW_REPOSITORIES.length === 0) {
-          return true;
+    const { user } = await octokit.graphql(
+      `query($login: String!, $limit: Int!) {
+        user(login: $login) {
+          pinnedItems(first: $limit, types: REPOSITORY) {
+            nodes {
+              ... on Repository {
+                databaseId
+                name
+                nameWithOwner
+                description
+                url
+                primaryLanguage { name }
+                stargazerCount
+                forkCount
+                updatedAt
+                isFork
+                owner { login }
+              }
+            }
+          }
         }
-        // Otherwise, only show repositories in the list
-        return SHOW_REPOSITORIES.includes(repo.full_name);
-      })
+      }`,
+      { login: USERNAME, limit: PINNED_LIMIT }
+    );
+
+    return user.pinnedItems.nodes
+      .filter(repo => repo.owner.login.toLowerCase() === USERNAME.toLowerCase())
       .map(repo => ({
-        id: repo.id,
+        id: repo.databaseId,
         name: repo.name,
-        full_name: repo.full_name,
+        full_name: repo.nameWithOwner,
         description: repo.description,
-        url: repo.html_url,
-        language: repo.language,
-        stars: repo.stargazers_count,
-        forks: repo.forks_count,
-        updated_at: repo.updated_at,
-        is_fork: repo.fork
+        url: repo.url,
+        language: repo.primaryLanguage ? repo.primaryLanguage.name : null,
+        stars: repo.stargazerCount,
+        forks: repo.forkCount,
+        updated_at: repo.updatedAt,
+        is_fork: repo.isFork
       }));
   } catch (error) {
-    console.error('Error fetching repositories:', error);
-    return [];
+    console.error('Error fetching pinned repositories:', error);
+    return null;
   }
 }
 
@@ -255,11 +262,21 @@ async function main() {
     fetchIssues()
   ]);
 
+  let repos = repositories;
+  if (repos === null) {
+    try {
+      repos = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')).repositories || [];
+      console.warn('Keeping the previous repositories list.');
+    } catch (e) {
+      repos = [];
+    }
+  }
+
   const contributionsData = {
     user,
     statistics,
     recent_activity: recentActivity,
-    repositories,
+    repositories: repos,
     pull_requests: pullRequests,
     issues
   };

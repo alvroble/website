@@ -58,28 +58,52 @@
   ],
   "repositories": [
     {
-      "id": 821708857,
-      "name": "seedsigner",
-      "full_name": "alvroble/seedsigner",
-      "description": "Use an air-gapped Raspberry Pi Zero to sign for Bitcoin transactions! (and do other cool stuff)",
-      "url": "https://github.com/alvroble/seedsigner",
+      "id": 1030787715,
+      "name": "pydnssec-prover",
+      "full_name": "alvroble/pydnssec-prover",
+      "description": "A Python port of dnssec-prover: offline DNSSEC validation based on RFC 9102 proofs",
+      "url": "https://github.com/alvroble/pydnssec-prover",
+      "language": "Python",
+      "stars": 1,
+      "forks": 1,
+      "updated_at": "2025-08-07T10:51:03Z",
+      "is_fork": false
+    },
+    {
+      "id": 1093302827,
+      "name": "lvgl_micropython",
+      "full_name": "alvroble/lvgl_micropython",
+      "description": "LVGL module for MicroPython",
+      "url": "https://github.com/alvroble/lvgl_micropython",
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "updated_at": "2026-09-24T20:06:32Z",
+      "updated_at": "2025-11-10T07:30:56Z",
       "is_fork": true
     },
     {
-      "id": 978259280,
-      "name": "seedsigner-os",
-      "full_name": "alvroble/seedsigner-os",
-      "description": "SeedSigner OS | Minimal Raspberry Pi image made for SeedSigner",
-      "url": "https://github.com/alvroble/seedsigner-os",
-      "language": "Shell",
+      "id": 1140025961,
+      "name": "esp-idf-lvgl-lab",
+      "full_name": "alvroble/esp-idf-lvgl-lab",
+      "description": null,
+      "url": "https://github.com/alvroble/esp-idf-lvgl-lab",
+      "language": "C",
       "stars": 0,
       "forks": 0,
-      "updated_at": "2025-10-24T22:40:24Z",
-      "is_fork": true
+      "updated_at": "2026-01-26T22:43:48Z",
+      "is_fork": false
+    },
+    {
+      "id": 1382273165,
+      "name": "savepoint-signer",
+      "full_name": "alvroble/savepoint-signer",
+      "description": "A Game Boy Color side quest for experimental Bitcoin PSBT signing on the Croco Cartridge V2. Test funds only.",
+      "url": "https://github.com/alvroble/savepoint-signer",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-09-22T21:20:28Z",
+      "is_fork": false
     }
   ],
   "pull_requests": {

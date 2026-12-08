@@ -1,5 +1,5 @@
 +++
-title = "Firmando una transacción de Bitcoin resistente a la computación cuántica con una SeedSigner en testnet5 (sin soft fork)"
+title = "Firmando una transacción de Bitcoin resistente a la computación cuántica con una SeedSigner (sin soft fork)"
 date = "2026-12-08"
 draft = false
 categories = ["Desarrollo", "Bitcoin"]
