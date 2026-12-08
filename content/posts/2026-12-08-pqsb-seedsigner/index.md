@@ -69,6 +69,8 @@ On Sparrow ([code on GitHub](https://github.com/alvroble/sparrow/tree/pqsb-coord
 - It remembers which vaults are spent and refuses to create a second spend from the same vault.
 - It creates exactly the same PSBT bytes as the Python coordinator, so the same SeedSigner works with both.
 
+Both sides talk through a new proprietary PSBT field that I defined. It goes on the vault input and on the change output, with the key `0xFC | "pqsb" | 0x00` and a 10-byte value: the seed fingerprint (4 bytes), the network (1), the level (1) and the vault index (4, little-endian). With it, the SeedSigner knows which vault to rebuild from the seed without storing anything. The input also carries the witness UTXO and the witness script, and the device refuses to sign if that script doesn't match the one it rebuilds. When it signs, it writes the nLockTime and nSequence it found into the unsigned transaction and returns the final witness.
+
 What I didn't build:
 
 - Legacy PQSB, because its spends are not standard and nodes don't relay them.

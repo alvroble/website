@@ -69,6 +69,8 @@ En Sparrow ([código en GitHub](https://github.com/alvroble/sparrow/tree/pqsb-co
 - Recuerda qué bóvedas están gastadas y se niega a crear un segundo gasto de la misma bóveda.
 - Genera exactamente los mismos bytes de PSBT que el coordinador en Python, así que la misma SeedSigner funciona con los dos.
 
+Las dos partes se entienden a través de un campo PSBT propietario nuevo que he definido. Va en la entrada de la bóveda y en la salida del cambio, con la clave `0xFC | "pqsb" | 0x00` y un valor de 10 bytes: el fingerprint de la semilla (4 bytes), la red (1), el nivel (1) y el índice de la bóveda (4, little-endian). Con él, la SeedSigner sabe qué bóveda tiene que reconstruir a partir de la semilla sin guardar nada. La entrada también lleva el witness UTXO y el witness script, y el dispositivo se niega a firmar si ese script no coincide con el que reconstruye. Al firmar, escribe en la transacción sin firmar el nLockTime y el nSequence que ha encontrado, y devuelve el witness final.
+
 Lo que no he hecho:
 
 - PQSB legacy, porque sus gastos no son estándar y los nodos no los retransmiten.
