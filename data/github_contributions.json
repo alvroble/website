@@ -3,10 +3,10 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-09T14:16:04.191Z"
+    "last_updated": "2026-12-10T16:22:06.169Z"
   },
   "statistics": {
-    "total_contributions": 4,
+    "total_contributions": 9,
     "total_repositories": 26,
     "total_stars": 2,
     "total_forks": 2,
@@ -15,6 +15,56 @@
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "29689845396",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T14:33:28Z",
+      "repo": "alvroble/website",
+      "repo_url": "https://github.com/alvroble/website",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/website/commit/381b2c1aa8e9ed767f9656d66d82f214ad35d32f"
+    },
+    {
+      "id": "29653238698",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T14:54:47Z",
+      "repo": "alvroble/website",
+      "repo_url": "https://github.com/alvroble/website",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/website/commit/ec9551e90056228e0fbbf5cb85ee00a5f3860997"
+    },
+    {
+      "id": "29649255423",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T14:23:45Z",
+      "repo": "alvroble/website",
+      "repo_url": "https://github.com/alvroble/website",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/website/commit/7b2ac0e283e7c5cf3ae17935df09fb94ae70e100"
+    },
+    {
+      "id": "29641220891",
+      "type": "CreateEvent",
+      "created_at": "2026-12-08T08:20:00Z",
+      "repo": "alvroble/sparrow",
+      "repo_url": "https://github.com/alvroble/sparrow",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/sparrow/commit/undefined"
+    },
+    {
+      "id": "29641062738",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T08:18:37Z",
+      "repo": "alvroble/seedsigner",
+      "repo_url": "https://github.com/alvroble/seedsigner",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner/commit/10539e4a65586ada221d2e0003a6228b71b6fa08"
+    },
     {
       "id": "22652557074",
       "type": "ForkEvent",
