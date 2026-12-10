@@ -7,7 +7,7 @@
 {{ if not $card }}
   {{ $title := cond .IsHome (i18n "hello") .Title }}
   {{ $kicker := "" }}
-  {{ if eq .Section "reports" }}{{ $kicker = printf "◆ %s" (i18n "aiReport") }}{{ else if .IsPage }}{{ $kicker = .Date | time.Format ":date_long" }}{{ else if not .IsHome }}{{ $kicker = .Site.Title }}{{ end }}
+  {{ if eq .Section "reports" }}{{ $kicker = upper (i18n "aiReport") }}{{ else if .IsPage }}{{ $kicker = .Date | time.Format ":date_long" }}{{ else if not .IsHome }}{{ $kicker = .Site.Title }}{{ end }}
   {{ $sub := cond .IsHome (i18n "intro") "" }}
   {{ $filters := slice
     (images.Text (printf "alvroble.com — ~%s" .RelPermalink) (dict "color" "#a5b3a7" "size" 22 "x" 160 "y" 27))

@@ -1,0 +1,3 @@
+{{/* Log-scale x position: (dict "v" value "g" geometry) */}}
+{{ $g := .g }}
+{{ return add $g.L (mul (div (sub (math.Log .v) $g.lnLo) (sub $g.lnHi $g.lnLo)) (sub (sub $g.W $g.L) $g.R)) }}

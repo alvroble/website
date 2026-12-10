@@ -1,0 +1,25 @@
+{{- /* Markdown tables: each cell carries its column name (data-label) so narrow screens
+       can show a row as a small card instead of scrolling sideways. Tables with more than
+       four columns get "is-wide" and switch to cards earlier; long text cells get "long"
+       so the card shows their label above the text. */ -}}
+{{- $heads := slice -}}
+{{- range .THead }}{{ range . }}{{ $heads = $heads | append (.Text | plainify | htmlUnescape | strings.TrimSpace) }}{{ end }}{{ end -}}
+{{- $cols := len $heads -}}
+<table class="md-table{{ if gt $cols 4 }} is-wide{{ end }}"
+  {{- range $k, $v := .Attributes }}{{ if ne $k "class" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  <thead>
+    {{- range .THead }}
+    <tr>
+      {{- range . }}<th{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}
+    </tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>
+      {{- range $i, $c := . }}<td data-label="{{ index $heads $i }}"{{ if gt (len ($c.Text | plainify)) 28 }} class="long"{{ end }}{{ with $c.Alignment }} style="text-align: {{ . }}"{{ end }}>{{ $c.Text }}</td>{{ end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+{{- /**/ -}}

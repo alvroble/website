@@ -4,14 +4,16 @@ Usage:
 Planning | 12
 Coding | 48
 {{< /bars >}}
+An optional third column is shown instead of the number: "Planning | 12 | 12k tokens".
 */}}
 {{- $rows := slice -}}
 {{- $max := 0.0 -}}
 {{- range split (trim .Inner "\n ") "\n" -}}
   {{- $parts := split . "|" -}}
-  {{- if eq (len $parts) 2 -}}
+  {{- if ge (len $parts) 2 -}}
     {{- $v := float (trim (index $parts 1) " ") -}}
-    {{- $rows = $rows | append (dict "label" (trim (index $parts 0) " ") "value" $v) -}}
+    {{- $shown := "" }}{{ if ge (len $parts) 3 }}{{ $shown = trim (index $parts 2) " " }}{{ end -}}
+    {{- $rows = $rows | append (dict "label" (trim (index $parts 0) " ") "value" $v "shown" $shown) -}}
     {{- if gt $v $max }}{{ $max = $v }}{{ end -}}
   {{- end -}}
 {{- end -}}
@@ -22,7 +24,7 @@ Coding | 48
   {{- range $rows }}
     {{- $pct := 0.0 }}{{ if gt $max 0.0 }}{{ $pct = div (mul .value 100.0) $max }}{{ end }}
     <dt>{{ .label }}</dt>
-    <dd><span class="bar" style="width: {{ printf "%.1f" $pct }}%"></span><span class="bar-value">{{ .value }}{{ $unit }}</span></dd>
+    <dd><span class="bar" style="width: {{ printf "%.1f" $pct }}%"></span><span class="bar-value">{{ with .shown }}{{ . }}{{ else }}{{ .value }}{{ $unit }}{{ end }}</span></dd>
   {{- end }}
   </dl>
 </figure>
