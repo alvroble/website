@@ -2,6 +2,7 @@
 title = "Savepoint Signer: una misión secundaria de Bitcoin para Game Boy"
 date = "2026-10-05"
 draft = false
+thumbnail = "images/cartridge_photo.jpg"
 categories = ["Desarrollo", "Bitcoin"]
 tags = ["bitcoin", "gameboy", "rp2350", "hardware", "open-source", "seedsigner"]
 description = "Un firmante de Bitcoin sin conexión, en hardware sin Wi-Fi ni Bluetooth, oculto en Pokémon Crystal: filosofía cypherpunk, arquitectura y tutorial completo de compilación e instalación."

@@ -55,6 +55,10 @@ buildExpired = false
   description = "Personal website of Alvaro - Developer, Bitcoin enthusiast, and open source contributor"
   titleCutting = true
   animateStyle = "animated zoomIn fast"
+
+  [params.author]
+    name = "Alvaro"
+    sameAs = ["https://github.com/alvroble"]
   
   # Color customization 
   # Choose your theme: "bitcoin", "ocean", "sunset", "forest", or "custom"
@@ -81,12 +85,31 @@ buildExpired = false
     url = "/posts/"
   
   [[params.navlinks]]
+    name = "Reports"
+    url = "/reports/"
+
+  [[params.navlinks]]
     name = "Contributions"
     url = "/contributions/"
   
   [[params.navlinks]]
     name = "About"
     url = "/about/"
+
+# "Related" links under each post and report
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 40
+  [[related.indices]]
+    name = "date"
+    weight = 10
 
 # Taxonomies
 [taxonomies]

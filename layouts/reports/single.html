@@ -1,0 +1,28 @@
+{{ define "main" }}
+<a class="back-link" href="{{ "reports/" | relLangURL }}">{{ i18n "allReports" }}</a>
+<article class="reading-content report">
+  <p class="report-badge">◆ {{ i18n "aiReport" }}</p>
+  <h1>{{ .Title }}</h1>
+  <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time><span>{{ .ReadingTime }} {{ i18n "reading" }}</span></p>
+  {{ with .Params.metrics }}
+  <div class="stat-tiles">
+    {{ range . }}<div class="stat-tile"><span class="stat-value">{{ .value }}</span><span class="stat-label">{{ .label }}</span></div>{{ end }}
+  </div>
+  {{ end }}
+  {{ with .Params.ai }}
+  <aside class="ai-disclosure" aria-label="{{ i18n "aiDisclosure" }}">
+    <p class="ai-disclosure-title">$ cat ai-usage.txt</p>
+    <dl>
+      {{ with .models }}<dt>{{ i18n "aiModels" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+      {{ with .tools }}<dt>{{ i18n "aiTools" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+      {{ with .role }}<dt>{{ i18n "aiRole" }}</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .human }}<dt>{{ i18n "aiHuman" }}</dt><dd>{{ . }}</dd>{{ end }}
+    </dl>
+  </aside>
+  {{ end }}
+  {{ if gt (len .Fragments.Headings) 0 }}<details class="toc"><summary>{{ i18n "toc" }}</summary>{{ .TableOfContents }}</details>{{ end }}
+  <div class="content">{{ partial "article-content.html" . }}</div>
+  {{ partial "article-footer.html" . }}
+</article>
+<a class="back-link" href="{{ "reports/" | relLangURL }}">{{ i18n "exploreReports" }}</a>
+{{ end }}

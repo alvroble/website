@@ -1,0 +1,15 @@
+{{ $tags := .GetTerms "tags" }}
+{{ if $tags }}
+<nav class="tag-list" aria-label="{{ i18n "tags" }}">
+  {{ range $tags }}<a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a>{{ end }}
+</nav>
+{{ end }}
+{{ $related := first 3 (where (.Site.RegularPages.Related .) "Params.private" "ne" true) }}
+{{ with $related }}
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">{{ i18n "related" }}</h2>
+  <ul>
+  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="post-meta-inline">{{ if eq .Section "reports" }}{{ i18n "aiReport" }} · {{ end }}{{ .Date | time.Format ":date_medium" }}</span></li>{{ end }}
+  </ul>
+</section>
+{{ end }}

@@ -2,6 +2,7 @@
 title = "SeedSigner + BIP-353: pagos de Bitcoin con nombres legibles"
 date = "2025-10-02"
 draft = false
+thumbnail = "images/sparrow.png"
 categories = ["Desarrollo"]
 tags = ["bitcoin", "seedsigner", "ux", "security"]
 description = "SeedSigner + BIP-353: pagos de Bitcoin con nombres legibles"

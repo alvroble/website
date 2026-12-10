@@ -1,0 +1,28 @@
+{{/* Horizontal bar chart drawn with CSS, no JavaScript.
+Usage:
+{{< bars title="Tokens per task" unit="k" >}}
+Planning | 12
+Coding | 48
+{{< /bars >}}
+*/}}
+{{- $rows := slice -}}
+{{- $max := 0.0 -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+  {{- $parts := split . "|" -}}
+  {{- if eq (len $parts) 2 -}}
+    {{- $v := float (trim (index $parts 1) " ") -}}
+    {{- $rows = $rows | append (dict "label" (trim (index $parts 0) " ") "value" $v) -}}
+    {{- if gt $v $max }}{{ $max = $v }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $unit := .Get "unit" | default "" -}}
+<figure class="bar-chart">
+  {{- with .Get "title" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  <dl>
+  {{- range $rows }}
+    {{- $pct := 0.0 }}{{ if gt $max 0.0 }}{{ $pct = div (mul .value 100.0) $max }}{{ end }}
+    <dt>{{ .label }}</dt>
+    <dd><span class="bar" style="width: {{ printf "%.1f" $pct }}%"></span><span class="bar-value">{{ .value }}{{ $unit }}</span></dd>
+  {{- end }}
+  </dl>
+</figure>

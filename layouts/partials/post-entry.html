@@ -1,6 +1,6 @@
-<article class="post-entry">
-  <div class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time><span>{{ .ReadingTime }} {{ i18n "reading" }}</span></div>
+<article class="post-entry{{ if eq .Section "reports" }} is-report{{ end }}">
+  <div class="post-meta">{{ if eq .Section "reports" }}<span class="report-badge">◆ {{ i18n "aiReport" }}</span>{{ end }}{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time><span>{{ .ReadingTime }} {{ i18n "reading" }}</span>{{ end }}</div>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  <p>{{ .Summary | plainify | truncate 200 }}</p>
-  <a class="read-link" href="{{ .RelPermalink }}">{{ i18n "read" }}</a>
+  <p>{{ if and (eq .Section "reports") .Description }}{{ .Description }}{{ else }}{{ .Summary | plainify | truncate 200 }}{{ end }}</p>
+  <a class="read-link" href="{{ .RelPermalink }}">{{ if eq .Section "reports" }}{{ i18n "readReport" }}{{ else }}{{ i18n "read" }}{{ end }}</a>
 </article>

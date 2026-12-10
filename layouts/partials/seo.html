@@ -1,0 +1,44 @@
+{{- $desc := or .Description (cond .IsPage (.Summary | plainify | truncate 160) "") .Site.Params.description -}}
+{{- $card := partial "social-card.html" . -}}
+{{- $title := cond .IsHome (printf "%s — %s" .Site.Title (i18n "tagline")) .Title -}}
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ .Site.Params.author.name }}">
+<meta name="theme-color" content="#111412">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace .Site.Language.LanguageCode "-" "_" }}">
+{{ range .Translations }}<meta property="og:locale:alternate" content="{{ replace .Language.LanguageCode "-" "_" }}">{{ end }}
+<meta property="og:image" content="{{ $card.Permalink }}">
+<meta property="og:image:width" content="{{ $card.Width }}">
+<meta property="og:image:height" content="{{ $card.Height }}">
+<meta property="og:image:alt" content="{{ $title }}">
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ range first 6 (.Params.tags | default slice) }}<meta property="article:tag" content="{{ . }}">{{ end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $card.Permalink }}">
+{{- $author := dict "@type" "Person" "name" .Site.Params.author.name "url" ("about/" | absLangURL) "sameAs" .Site.Params.author.sameAs -}}
+{{- $ld := dict -}}
+{{- if and .IsPage (in (slice "posts" "reports") .Section) -}}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "BlogPosting"
+      "headline" .Title "description" $desc "inLanguage" .Site.Language.LanguageCode
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "mainEntityOfPage" .Permalink "url" .Permalink "image" $card.Permalink
+      "author" $author "publisher" $author
+      "keywords" (delimit (.Params.tags | default slice) ", ") -}}
+  {{- with .Params.categories }}{{ $ld = merge $ld (dict "articleSection" (index . 0)) }}{{ end -}}
+{{- else if .IsHome -}}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Permalink
+      "description" $desc "inLanguage" .Site.Language.LanguageCode "author" $author -}}
+{{- end -}}
+{{- if $ld }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
