@@ -1,0 +1,21 @@
+{{/* Returns a 1200x630 image for link previews: the page's own `image`
+     (resized), or a generated terminal-style card with the title. */}}
+{{ $card := "" }}
+{{ with .Params.image }}
+  {{ with $.Resources.GetMatch . }}{{ if in (slice "image/png" "image/jpeg" "image/webp") .MediaType.Type }}{{ $card = .Fill "1200x630 Center" }}{{ end }}{{ end }}
+{{ end }}
+{{ if not $card }}
+  {{ $title := cond .IsHome (i18n "hello") .Title }}
+  {{ $kicker := "" }}
+  {{ if eq .Section "reports" }}{{ $kicker = printf "◆ %s" (i18n "aiReport") }}{{ else if .IsPage }}{{ $kicker = .Date | time.Format ":date_long" }}{{ else if not .IsHome }}{{ $kicker = .Site.Title }}{{ end }}
+  {{ $sub := cond .IsHome (i18n "intro") "" }}
+  {{ $filters := slice
+    (images.Text (printf "alvroble.com — ~%s" .RelPermalink) (dict "color" "#a5b3a7" "size" 22 "x" 160 "y" 27))
+    (images.Text $title (dict "color" "#e3e8e1" "size" 64 "linespacing" 12 "x" 70 "y" 190))
+    (images.Text "alvroble" (dict "color" "#edb66d" "size" 34 "x" 70 "y" 548))
+  }}
+  {{ with $kicker }}{{ $filters = $filters | append (images.Text . (dict "color" "#edb66d" "size" 28 "x" 70 "y" 125)) }}{{ end }}
+  {{ with $sub }}{{ $filters = $filters | append (images.Text . (dict "color" "#a5b3a7" "size" 30 "linespacing" 8 "x" 70 "y" 300)) }}{{ end }}
+  {{ $card = images.Filter $filters (resources.Get "og/base.png") }}
+{{ end }}
+{{ return $card }}

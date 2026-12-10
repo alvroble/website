@@ -1,0 +1,15 @@
+{{/* Row of big-number tiles.
+Usage:
+{{< stats >}}
+Tests passing | 128
+Bugs found by AI | 7
+{{< /stats >}}
+*/}}
+<div class="stat-tiles">
+{{- range split (trim .Inner "\n ") "\n" -}}
+  {{- $parts := split . "|" -}}
+  {{- if eq (len $parts) 2 }}
+  <div class="stat-tile"><span class="stat-value">{{ trim (index $parts 1) " " }}</span><span class="stat-label">{{ trim (index $parts 0) " " }}</span></div>
+  {{- end -}}
+{{- end }}
+</div>

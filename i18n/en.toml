@@ -102,3 +102,84 @@ other = "Tags"
 
 [series]
 other = "Series"
+
+[tagline]
+other = "Bitcoin, hardware wallets and open source"
+
+[reports]
+other = "Reports"
+
+[aiReport]
+other = "AI report"
+
+[allReports]
+other = "← All reports"
+
+[exploreReports]
+other = "← More AI reports"
+
+[readReport]
+other = "Read report →"
+
+[noReports]
+other = "The first report is on its way."
+
+[latestReports]
+other = "Latest AI reports"
+
+[aiDisclosure]
+other = "How AI was used"
+
+[aiModels]
+other = "Models"
+
+[aiTools]
+other = "Tools"
+
+[aiRole]
+other = "What the AI did"
+
+[aiHuman]
+other = "What I did"
+
+[related]
+other = "Keep reading"
+
+[nfLabel]
+other = "Quick facts about me"
+
+[nfRole]
+other = "role"
+
+[nfRoleValue]
+other = "Electronics & networking engineer"
+
+[nfLocation]
+other = "location"
+
+[nfLocationValue]
+other = "Spain"
+
+[nfFocus]
+other = "focus"
+
+[nfFocusValue]
+other = "Bitcoin, networking, hardware wallets"
+
+[nfHardware]
+other = "hacking on"
+
+[nfMerged]
+other = "merged PRs"
+
+[reportsTeaserTitle]
+other = "AI reports are coming"
+
+[reportsTeaserText]
+other = "Write-ups of things I build with AI: the prompts, the tools, the numbers, and what went wrong."
+
+[topics]
+other = "Topics"
+
+[projects]
+other = "Projects"

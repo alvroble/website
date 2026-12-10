@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>{{ .Site.Title }}{{ $url := urls.Parse .Page.Permalink }}{{ $url.Path }}</title>
-    {{ with or .Description .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+    <title>{{ if .IsHome }}{{ .Site.Title }} — {{ i18n "tagline" }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
     {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">{{ end }}
+    {{ range .AllTranslations }}{{ if eq .Language.Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="all,follow">
     <meta name="googlebot" content="index,follow,snippet,archive">
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/animate-4.1.1.min.css" | absURL }}">
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/console.css" | absURL }}">
     <!-- Custom theme colors -->
-    <link rel="stylesheet" href="{{ "css/custom-colors.css" | absURL }}?v={{ now.Unix }}">
+    <link rel="stylesheet" href="{{ "css/custom-colors.css" | absURL }}?v={{ readFile "static/css/custom-colors.css" | md5 }}">
     <link rel="stylesheet" href="{{ "css/terminal-ux.css" | relURL }}?v={{ readFile "static/css/terminal-ux.css" | md5 }}">
     <!-- Contributions page styles -->
     {{ if eq .Section "contributions" }}
@@ -31,8 +31,7 @@
     {{ with .OutputFormats.Get "RSS" }}
       {{ printf `<link href="%s" rel="%s" type="%s" title="%s" />` .Permalink .Rel .MediaType.Type $.Site.Title | safeHTML }}
     {{ end }}
-    {{- partial "opengraph.html" . -}}
-    {{- partial "twitter_cards.html" . -}}
+    {{- partial "seo.html" . -}}
     {{ template "_internal/google_analytics.html" . }}
 
     {{- partial "header.html" . -}}

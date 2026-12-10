@@ -1,0 +1,22 @@
+{{/* Card with a thumbnail: the post's `thumbnail` or `image`, else its first picture, else its generated social card.
+     Takes a page, or (dict "page" $p "featured" true). */}}
+{{ $featured := false }}
+{{ $ctx := . }}
+{{ if reflect.IsMap . }}{{ $featured = .featured }}{{ $ctx = .page }}{{ end }}
+{{ with $ctx }}
+{{ $img := "" }}
+{{ with or .Params.thumbnail .Params.image }}{{ $img = $ctx.Resources.GetMatch . }}{{ end }}
+{{ if not $img }}{{ range .Resources.ByType "image" }}{{ if and (not $img) (in (slice "image/png" "image/jpeg" "image/webp") .MediaType.Type) }}{{ $img = . }}{{ end }}{{ end }}{{ end }}
+{{ $thumb := "" }}
+{{ if $img }}{{ $thumb = $img.Fill "640x360 Center" }}{{ else }}{{ $thumb = (partial "social-card.html" .).Resize "800x" }}{{ end }}
+{{ $report := eq .Section "reports" }}
+<article class="card{{ if $report }} is-report{{ end }}{{ if $featured }} card-featured{{ end }}">
+  <a class="card-media" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async"></a>
+  <div class="card-body">
+    <div class="post-meta">{{ if $report }}<span class="report-badge">◆ {{ i18n "aiReport" }}</span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time><span>{{ .ReadingTime }} {{ i18n "reading" }}</span></div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</p>
+    {{ with first 3 (.GetTerms "tags") }}<div class="card-tags">{{ range . }}<span>#{{ .Data.Term }}</span>{{ end }}</div>{{ end }}
+  </div>
+</article>
+{{ end }}

@@ -208,3 +208,28 @@ home, section, and article pages, plus a narrow viewport. To remove this feature
 remove the Spanish content and diagrams, language configuration, dictionaries,
 and translation partials, and restore the localized templates and header CSS
 together. No generated output or GitHub data needs to be changed.
+
+## Writing an AI report
+
+AI reports live in `content/reports/` and get their own page, badge, feed (`/reports/feed.xml`) and a "How AI was used" box.
+
+```bash
+hugo new content reports/2026-12-20-my-project/index.md
+```
+
+Fill in `description`, the `[ai]` block (models, tools, what the AI did, what you did) and optional `[[metrics]]` tiles, then add `index.es.md` with the Spanish version (the deploy check needs both). Set `draft = false` to publish.
+
+Two shortcodes work in reports and posts:
+
+```
+{{< stats >}}
+Tests passing | 128
+{{< /stats >}}
+
+{{< bars title="Time per phase" unit="h" >}}
+Planning | 1
+Coding | 3
+{{< /bars >}}
+```
+
+Every page gets a generated 1200×630 link-preview image. To use a photo instead, put it in the post folder and set `image = "images/cover.jpg"` in the front matter.

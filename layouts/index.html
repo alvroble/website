@@ -1,16 +1,95 @@
 {{ define "main" }}
-<p class="eyebrow">$ whoami</p>
-<section class="intro">
-  <h1>{{ i18n "hello" }}<span class="accent">.</span></h1>
-  <p class="intro-text">{{ i18n "intro" }}</p>
-  <p>{{ i18n "corner" }}</p>
-  <div class="quick-links"><a href="{{ "posts/" | relLangURL }}">{{ i18n "readPosts" }}</a><a href="{{ "about/" | relLangURL }}">{{ i18n "moreAbout" }}</a></div>
+{{ $posts := where (where .Site.RegularPages "Section" "posts") "Params.private" "ne" true }}
+{{ $reports := where (where .Site.RegularPages "Section" "reports") "Params.private" "ne" true }}
+{{ $gh := .Site.Data.github_contributions }}
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">$ whoami</p>
+    <h1>{{ i18n "hello" }}<span class="accent">.</span></h1>
+    <p class="hero-lead">{{ i18n "intro" }}</p>
+    <p class="hero-sub">{{ i18n "corner" }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ "posts/" | relLangURL }}">{{ i18n "readPosts" }}</a>
+      <a class="btn" href="{{ "reports/" | relLangURL }}">◆ {{ i18n "latestReports" }}</a>
+      <a class="btn btn-ghost" href="{{ "about/" | relLangURL }}">{{ i18n "moreAbout" }}</a>
+    </div>
+  </div>
+  <figure class="neofetch" aria-label="{{ i18n "nfLabel" }}">
+    <div class="neofetch-art" aria-hidden="true">
+      <pre class="neofetch-robot">       <span class="antenna">▐▌</span>
+       ▀▀
+  ████████████
+  ██ <span class="eye eye-l">▄▄</span>  <span class="eye eye-r">▄▄</span> ██
+  ██  ▀▀▀▀  ██
+  ████████████
+   ██████████
+▐▌ ███ <span class="chest">₿</span>  ███ ▐▌
+▐▌ ███    ███ ▐▌
+   ██████████
+    ██    ██</pre>
+    </div>
+    <dl class="neofetch-info">
+      <div class="nf-head"><span class="accent">alvaro</span>@<span class="accent">alvroble.com</span></div>
+      <div class="nf-rule" aria-hidden="true">-------------------</div>
+      <div><dt>{{ i18n "nfRole" }}</dt><dd>{{ i18n "nfRoleValue" }}</dd></div>
+      <div><dt>{{ i18n "nfLocation" }}</dt><dd>{{ i18n "nfLocationValue" }}</dd></div>
+      <div><dt>{{ i18n "nfFocus" }}</dt><dd>{{ i18n "nfFocusValue" }}</dd></div>
+      <div><dt>{{ i18n "nfHardware" }}</dt><dd>SeedSigner, Game Boy</dd></div>
+      <div><dt>{{ i18n "posts" | lower }}</dt><dd>{{ len $posts }}</dd></div>
+      <div><dt>{{ i18n "reports" | lower }}</dt><dd>{{ len $reports }}</dd></div>
+      {{ with $gh }}<div><dt>{{ i18n "nfMerged" }}</dt><dd>{{ len .pull_requests.merged }}</dd></div>{{ end }}
+      <div class="nf-colors" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </dl>
+  </figure>
 </section>
-<section aria-labelledby="latest-posts">
+
+<section class="home-block" aria-labelledby="latest-posts">
   <div class="section-heading"><h2 id="latest-posts">{{ i18n "latest" }}</h2><a href="{{ "posts/" | relLangURL }}">{{ i18n "all" }}</a></div>
   <p class="eyebrow">$ ls ~/posts --latest</p>
-  {{ range first 3 (where (where .Site.RegularPages "Section" "posts") "Params.private" "ne" true) }}
-    {{ partial "post-entry.html" . }}
+  <div class="card-grid">
+  {{ range $i, $p := first 3 $posts }}
+    {{ partial "post-card.html" (dict "page" $p "featured" (eq $i 0)) }}
   {{ else }}<p>{{ i18n "empty" }}</p>{{ end }}
+  </div>
 </section>
+
+<section class="home-block" aria-labelledby="latest-reports">
+  <div class="section-heading"><h2 id="latest-reports">◆ {{ i18n "latestReports" }}</h2><a href="{{ "reports/" | relLangURL }}">{{ i18n "all" }}</a></div>
+  <p class="eyebrow">$ ls ~/reports --latest</p>
+  {{ with first 3 $reports }}
+  <div class="card-grid">{{ range . }}{{ partial "post-card.html" . }}{{ end }}</div>
+  {{ else }}
+  <a class="teaser" href="{{ "reports/" | relLangURL }}">
+    <span class="teaser-icon" aria-hidden="true">◆</span>
+    <span><strong>{{ i18n "reportsTeaserTitle" }}</strong><br>{{ i18n "reportsTeaserText" }}</span>
+  </a>
+  {{ end }}
+</section>
+
+{{ with .Site.Taxonomies.tags }}
+<section class="home-block" aria-labelledby="topics">
+  <h2 id="topics">{{ i18n "topics" }}</h2>
+  <p class="eyebrow">$ grep -c tags ~/posts/*</p>
+  <div class="topic-cloud">
+  {{ range first 14 .ByCount }}<a href="{{ .Page.RelPermalink }}" style="--w: {{ math.Min 1 (div (float .Count) 3) }}">#{{ .Name }} <span>{{ .Count }}</span></a>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with $gh }}{{ with .repositories }}
+<section class="home-block" aria-labelledby="projects">
+  <div class="section-heading"><h2 id="projects">{{ i18n "projects" }}</h2><a href="{{ "contributions/" | relLangURL }}">{{ i18n "contributions" }} →</a></div>
+  <p class="eyebrow">$ ls ~/src</p>
+  <div class="repo-grid">
+  {{ range first 4 . }}
+    <a class="repo" href="{{ .url }}" rel="noopener">
+      <span class="repo-name">{{ .name }} ↗</span>
+      <span class="repo-desc">{{ .description }}</span>
+      <span class="repo-meta"><span class="lang-dot lang-{{ lower .language }}" aria-hidden="true"></span>{{ .language }}{{ if gt .stars 0 }} · ★ {{ .stars }}{{ end }}</span>
+    </a>
+  {{ end }}
+  </div>
+</section>
+{{ end }}{{ end }}
 {{ end }}

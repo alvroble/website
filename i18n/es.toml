@@ -102,3 +102,84 @@ other = "Etiquetas"
 
 [series]
 other = "Series"
+
+[tagline]
+other = "Bitcoin, carteras hardware y código abierto"
+
+[reports]
+other = "Informes"
+
+[aiReport]
+other = "Informe IA"
+
+[allReports]
+other = "← Todos los informes"
+
+[exploreReports]
+other = "← Más informes IA"
+
+[readReport]
+other = "Leer informe →"
+
+[noReports]
+other = "El primer informe está en camino."
+
+[latestReports]
+other = "Últimos informes IA"
+
+[aiDisclosure]
+other = "Cómo se usó la IA"
+
+[aiModels]
+other = "Modelos"
+
+[aiTools]
+other = "Herramientas"
+
+[aiRole]
+other = "Qué hizo la IA"
+
+[aiHuman]
+other = "Qué hice yo"
+
+[related]
+other = "Sigue leyendo"
+
+[nfLabel]
+other = "Datos rápidos sobre mí"
+
+[nfRole]
+other = "rol"
+
+[nfRoleValue]
+other = "Ingeniero de electrónica y redes"
+
+[nfLocation]
+other = "ubicación"
+
+[nfLocationValue]
+other = "España"
+
+[nfFocus]
+other = "foco"
+
+[nfFocusValue]
+other = "Bitcoin, redes, carteras hardware"
+
+[nfHardware]
+other = "trasteando con"
+
+[nfMerged]
+other = "PRs integradas"
+
+[reportsTeaserTitle]
+other = "Llegan los informes IA"
+
+[reportsTeaserText]
+other = "Crónicas de lo que construyo con IA: los prompts, las herramientas, los números y lo que salió mal."
+
+[topics]
+other = "Temas"
+
+[projects]
+other = "Proyectos"
