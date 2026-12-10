@@ -4,6 +4,18 @@
 {{ $gh := .Site.Data.github_contributions }}
 
 <section class="hero">
+  <div class="sticky-note hero-note spot-a" id="hero-note" aria-hidden="true">don't trust, verify</div>
+  <script>
+    (function () {
+      var notes = ["not your keys, not your coins", "don't trust, verify", "run your own node", "cypherpunks write code", "privacy is a right", "be your own bank", "21,000,000", "tick tock, next block", "verify the signature", "stay humble, stack sats"];
+      var spots = ["spot-a", "spot-b", "spot-c"];
+      var el = document.getElementById("hero-note");
+      if (!el) return;
+      el.textContent = notes[Math.floor(Math.random() * notes.length)];
+      el.className = "sticky-note hero-note " + spots[Math.floor(Math.random() * spots.length)];
+      el.style.setProperty("--tilt", (Math.random() * 12 - 6).toFixed(1) + "deg");
+    })();
+  </script>
   <div class="hero-text">
     <p class="eyebrow">$ whoami</p>
     <h1>{{ i18n "hello" }}<span class="accent">.</span></h1>

@@ -38,6 +38,7 @@
 </head>
 <body class="terminal {{ partial "theme-class.html" . }}">
     <a class="skip-link" href="#main">{{ i18n "skip" }}</a>
+    {{ partial "cozy.html" . }}
     <div class="terminal-window">
       <div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>alvroble.com — {{ i18n "shell" }}</span><span class="session-label">{{ i18n "session" }}</span></div>
       <header class="shell-header">
