@@ -1,0 +1,26 @@
+{{/* One SVG variant of the signing-time dot plot. (dict "data" $data "g" geometry "short" bool "es" bool "cls" class) */}}
+{{ $g := .g }}{{ $es := .es }}
+{{ $rows := .data.rows }}
+{{ $rh := div (sub (sub $g.H $g.T) $g.B) (float (len $rows)) }}
+<svg class="{{ .cls }}" viewBox="0 0 {{ $g.W }} {{ $g.H }}" role="img" aria-labelledby="pq-chart-title" focusable="false">
+  {{- range slice 0.1 1.0 10.0 100.0 }}
+    {{- $x := partial "pq/x.html" (dict "v" . "g" $g) }}
+    {{- $t := printf "%v s" . }}{{ if $es }}{{ $t = replace $t "." "," }}{{ end }}
+    <line class="grid" x1="{{ $x }}" x2="{{ $x }}" y1="{{ $g.T }}" y2="{{ sub $g.H $g.B }}"/>
+    <text class="tick" x="{{ $x }}" y="{{ add (sub $g.H $g.B) 20 }}" text-anchor="middle">{{ $t }}</text>
+  {{- end }}
+  {{- range $i, $r := $rows }}
+    {{- $y := add (add $g.T (mul $rh $i)) (div $rh 2) }}
+    {{- $all := $r.others | append $r.projected }}{{ with $r.measured }}{{ $all = $all | append . }}{{ end }}
+    {{- $lo := index (sort $all) 0 }}{{ $hi := index (sort $r.others "value" "desc") 0 }}
+    <line class="range" x1="{{ partial "pq/x.html" (dict "v" $lo "g" $g) }}" x2="{{ partial "pq/x.html" (dict "v" $hi "g" $g) }}" y1="{{ $y }}" y2="{{ $y }}"/>
+    <text class="name" x="{{ sub $g.L 12 }}" y="{{ add $y 4 }}" text-anchor="end">{{ if $.short }}{{ $r.short }}{{ else }}{{ $r.name }}{{ end }}</text>
+    {{- range $r.others }}<circle class="other" cx="{{ partial "pq/x.html" (dict "v" . "g" $g) }}" cy="{{ $y }}" r="5"/>{{ end }}
+    <circle class="proj" cx="{{ partial "pq/x.html" (dict "v" $r.projected "g" $g) }}" cy="{{ $y }}" r="7"/>
+    {{- $lab := $r.measured_label }}{{ $lv := $r.measured }}
+    {{- with $r.measured }}<circle class="meas" cx="{{ partial "pq/x.html" (dict "v" . "g" $g) }}" cy="{{ $y }}" r="4.5"/>{{ end }}
+    {{- if not $r.measured }}{{ $lab = printf "%s %s" $r.projected_label (cond $es "est." "est.") }}{{ $lv = $r.projected }}{{ end }}
+    {{- if $es }}{{ $lab = replace $lab "." "," }}{{ $lab = replace $lab "est," "est." }}{{ end }}
+    <text class="val" x="{{ partial "pq/x.html" (dict "v" $lv "g" $g) }}" y="{{ sub $y 13 }}" text-anchor="middle">{{ $lab }}</text>
+  {{- end }}
+</svg>

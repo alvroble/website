@@ -1,0 +1,12 @@
+{
+  "source": "docs/pq_signature_benchmarks.md at alvroblaw/seedsigner feature/pq-signatures (2a961a58), 'Signature generation' table. Seconds, cold mode.",
+  "others_order": ["COLDCARD", "Jade Plus", "Trezor Safe 3/5/7", "BitBox02 Nova", "Ledger Nano gen5/S+"],
+  "rows": [
+    {"name": "SLH-DSA-SHA2-128s", "short": "SLH-DSA-128s", "measured": 5.39, "measured_label": "5.39 s", "projected": 5.1, "projected_label": "~5.1 s", "others": [5.41, 52.85, 65.31, 100.1, 120.12]},
+    {"name": "SPHINCS+ 2^40", "short": "SPHINCS+ 2^40", "measured": 4.21, "measured_label": "4.21 s", "projected": 4.0, "projected_label": "~4.0 s", "others": [4.55, 43.28, 53.45, 78.4, 94.98]},
+    {"name": "SHRINCS-L, swn=96", "short": "SHRINCS-L 96", "measured": 0.145, "measured_label": "0.145 s", "projected": 0.13, "projected_label": "~0.13 s", "others": [0.12, 3.31, 3.01, 5.5, 8.04]},
+    {"name": "SHRINCS-L, swn=140", "short": "SHRINCS-L 140", "measured": null, "measured_label": "", "projected": 30, "projected_label": "~30 s", "others": [11.32, 225.63, 264.74, 334.6, 572.78]},
+    {"name": "SHRINCS-B", "short": "SHRINCS-B", "measured": 1.61, "measured_label": "1.61 s", "projected": 1.4, "projected_label": "~1.4 s", "others": [0.96, 21.75, 25.82, 30.9, 41.83]},
+    {"name": "XMSS 2^10", "short": "XMSS 2^10", "measured": 4.96, "measured_label": "4.96 s", "projected": 4.5, "projected_label": "~4.5 s", "others": [1.82, 57.8, 75.63, 79.6, 118.2]}
+  ]
+}

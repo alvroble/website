@@ -1,0 +1,18 @@
+{{/* Log-scale dot plot of cold-mode signing time, from signing.json in the page bundle.
+     Drawn at build time as SVG: no JavaScript. A wide and a narrow variant switch with CSS. */}}
+{{ $res := .Page.Resources.Get "signing.json" }}
+{{ if not $res }}{{ with .Page.Translations }}{{ range . }}{{ with .Resources.Get "signing.json" }}{{ $res = . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ $data := $res | transform.Unmarshal }}
+{{ $es := eq .Page.Language.Lang "es" }}
+{{ $lnLo := math.Log 0.08 }}{{ $lnHi := math.Log 700.0 }}
+<figure class="pq-chart">
+  <figcaption id="pq-chart-title">{{ .Get "title" }}</figcaption>
+  {{ partial "pq/chart-svg.html" (dict "data" $data "es" $es "short" false "cls" "pq-wide" "g" (dict "W" 900.0 "H" 420.0 "L" 200.0 "R" 20.0 "T" 14.0 "B" 44.0 "lnLo" $lnLo "lnHi" $lnHi)) }}
+  {{ partial "pq/chart-svg.html" (dict "data" $data "es" $es "short" true "cls" "pq-narrow" "g" (dict "W" 420.0 "H" 470.0 "L" 150.0 "R" 14.0 "T" 14.0 "B" 44.0 "lnLo" $lnLo "lnHi" $lnHi)) }}
+  <div class="pq-legend">
+    <span><i class="meas"></i>{{ .Get "measured" }}</span>
+    <span><i class="proj"></i>{{ .Get "projected" }}</span>
+    <span><i class="other"></i>{{ .Get "others" }}</span>
+  </div>
+  <p class="pq-axis">{{ .Get "axis" }}</p>
+</figure>

@@ -320,3 +320,100 @@ body.terminal {
 .mug-wrap, .plant-wrap { opacity: .42; filter: saturate(.7) drop-shadow(0 10px 18px #0008); }
 .mug-wrap { left: 22%; bottom: 22%; transform: rotate(-7deg) scale(.85); }
 .plant-wrap { left: 52%; bottom: 7%; transform: rotate(4deg) scale(.95); }
+
+/* Post-quantum benchmark chart (pqchart shortcode) */
+.pq-chart { margin: 28px 0 32px; padding: 18px 18px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: #ffffff03; }
+.pq-chart figcaption { text-align: left; font-family: var(--mono-font-stack, monospace); font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.pq-chart svg { display: block; width: 100%; height: auto; font-family: var(--mono-font-stack, monospace); }
+.pq-chart .pq-narrow { display: none; }
+.pq-chart .grid { stroke: #ffffff1c; }
+.pq-chart .range { stroke: #a5b3a755; stroke-width: 2; }
+.pq-chart .tick { fill: var(--muted); font-size: 13px; }
+.pq-chart .name { fill: var(--font-color); font-size: 13px; }
+.pq-chart .val { fill: #f7b267; font-size: 13px; font-weight: bold; }
+.pq-chart circle.other { fill: #8fb8de; }
+.pq-chart circle.proj { fill: none; stroke: #f7931a; stroke-width: 2.5; }
+.pq-chart circle.meas { fill: #f7931a; }
+.pq-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--muted); font-family: var(--mono-font-stack, monospace); }
+.pq-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.pq-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+.pq-legend i.meas { background: #f7931a; }
+.pq-legend i.proj { border: 2.5px solid #f7931a; width: 13px; height: 13px; }
+.pq-legend i.other { background: #8fb8de; }
+.pq-axis { margin: 6px 0 0; font-size: 12px; color: var(--muted); font-family: var(--mono-font-stack, monospace); }
+@media (max-width: 650px) {
+  .pq-chart { padding: 12px 10px 10px; margin-left: -6px; margin-right: -6px; }
+  .pq-chart .pq-wide { display: none; }
+  .pq-chart .pq-narrow { display: block; }
+}
+/* Report callouts: preliminary / experimental notes */
+.report .content blockquote { border-left: 3px solid #f7931a !important; background: #f7931a0d; padding: 12px 16px; margin: 20px 0; }
+.report .content blockquote p:last-child { margin-bottom: 0; }
+.report .content blockquote::after { display: none !important; }
+.report .content blockquote { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.65; }
+.stat-value { white-space: nowrap; font-size: clamp(20px, 2.3vw, 26px); }
+.pq-chart .pq-wide .tick, .pq-chart .pq-wide .name, .pq-chart .pq-wide .val { font-size: 17px; }
+.pq-chart .pq-narrow .tick, .pq-chart .pq-narrow .name, .pq-chart .pq-narrow .val { font-size: 14px; }
+
+/* ---------- Tables that fit: no sideways scrolling ---------- */
+.content table.md-table { display: table; width: 100%; max-width: 100%; overflow: visible; table-layout: auto; }
+.content table.md-table th { font-size: .82em; line-height: 1.35; vertical-align: bottom; }
+.content table.md-table th, .content table.md-table td { padding: 7px 14px 7px 0; }
+.content table.md-table th:last-child, .content table.md-table td:last-child { padding-right: 0; }
+/* Wide tables (5+ columns): tighter type; numbers stay on one line, headers wrap */
+.content table.is-wide { font-size: .78em; }
+.content table.is-wide th { font-size: .9em; }
+.content table.is-wide td { white-space: nowrap; padding-right: 12px; }
+.content table.is-wide td:first-child { white-space: normal; min-width: 9ch; }
+.content table.is-wide th, .content table.is-wide td { padding-right: 12px; }
+/* Reports: tables may use the full width of the window, not only the reading column */
+@media (min-width: 1100px) {
+  .report .content table.is-wide { width: calc(100% + 160px); max-width: none; margin-left: -80px; margin-right: -80px; }
+}
+/* Narrow screens: each row becomes a small card, "column ...... value" */
+@media (max-width: 900px) { .content table.is-wide { display: block; } }
+@media (max-width: 560px) { .content table.md-table { display: block; } }
+@media (max-width: 900px) {
+  .content table.is-wide thead { display: none; }
+  .content table.is-wide tbody, .content table.is-wide tr { display: block; }
+  .content table.is-wide tr { border: 1px solid var(--border-color); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; background: #ffffff03; }
+  .content table.is-wide td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px dashed #ffffff12; white-space: normal; text-align: right !important; }
+  .content table.is-wide td:last-child { border-bottom: none; }
+  .content table.is-wide td::before { content: attr(data-label); color: var(--muted); font-weight: normal; text-align: left; flex: 1 1 auto; }
+  .content table.is-wide td[data-label=""]::before { display: none; }
+  .content table.is-wide td:first-child { display: block; text-align: left !important; font-size: 1.08em; padding: 0 0 6px; margin-bottom: 4px; border-bottom: 1px solid var(--border-color); }
+  .content table.is-wide td:first-child::before { display: none; }
+  .content table.is-wide { font-size: .88em; }
+}
+@media (max-width: 560px) {
+  .content table.md-table thead { display: none; }
+  .content table.md-table tbody, .content table.md-table tr { display: block; }
+  .content table.md-table tr { border: 1px solid var(--border-color); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; background: #ffffff03; }
+  .content table.md-table td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px dashed #ffffff12; white-space: normal; text-align: right !important; }
+  .content table.md-table td:last-child { border-bottom: none; }
+  .content table.md-table td::before { content: attr(data-label); color: var(--muted); font-weight: normal; text-align: left; flex: 1 1 auto; }
+  .content table.md-table td[data-label=""]::before { display: none; }
+  .content table.md-table td:first-child { display: block; text-align: left !important; padding: 0 0 6px; margin-bottom: 4px; border-bottom: 1px solid var(--border-color); }
+  .content table.md-table td:first-child::before { display: none; }
+}
+/* Bold cells (the SeedSigner columns) keep the table's font; highlighted, not bigger */
+.content table.md-table strong { font: inherit; font-weight: 700; color: var(--primary-color) !important; }
+.content table.md-table th strong { color: var(--font-color) !important; }
+.content table.md-table em { font: inherit; font-style: italic; color: var(--muted); }
+@media (min-width: 901px) { .content table.is-wide td:first-child { min-width: 13ch; } }
+/* Cards: label on the left, value never squeezed; long text goes under its label */
+.content table.md-table td, .content table.md-table td code { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .content table.is-wide td::before { flex: 0 1 auto; max-width: 58%; }
+  .content table.is-wide td:not(.long) { white-space: nowrap; }
+  .content table.is-wide td:not(.long)::before { white-space: normal; }
+  .content table.is-wide td.long { display: block; text-align: left !important; }
+  .content table.is-wide td.long::before { display: block; margin-bottom: 2px; }
+}
+@media (max-width: 560px) {
+  .content table.md-table td::before { flex: 0 1 auto; max-width: 58%; }
+  .content table.md-table td:not(.long) { white-space: nowrap; }
+  .content table.md-table td:not(.long)::before { white-space: normal; }
+  .content table.md-table td.long { display: block; text-align: left !important; }
+  .content table.md-table td.long::before { display: block; margin-bottom: 2px; }
+}
