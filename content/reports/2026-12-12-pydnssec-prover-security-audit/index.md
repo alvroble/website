@@ -40,13 +40,12 @@ The library is safe to use if the caller does the three things in [What callers 
 
 ## How it was checked
 
-The port must accept exactly what the Rust reference accepts. Nothing more, or an attacker has a way in; nothing less, or valid payments fail. So every test feeds the same bytes to both and compares:
+The port must accept exactly what the Rust reference accepts. Nothing more, or an attacker has a way in; nothing less, or valid payments fail. So every test feeds the same proof and name to both and compares the results: the verdict, the verified records and the validity window.
 
 ```text
-                ┌─▶ dnssec-prover 0.6.11 (Rust) ──┐
-  same bytes ───┤                                 ├─▶ same verdict?
-                └─▶ pydnssec-prover (Python) ─────┘   same records?
-                                                      same validity window?
+                 ┌─▶ dnssec-prover 0.6.11 (Rust) ───────┐
+  (proof, name) ─┤                                      ├─▶ result == result ?
+                 └─▶ pydnssec-prover (Python) ──────────┘
 ```
 
 On top of that, every module was compared with its Rust counterpart line by line: the parser, the delegation walk, the NSEC and NSEC3 proofs of non-existence, CNAME and DNAME handling, RSA and ECDSA.
@@ -111,9 +110,11 @@ Seconds to reject 10 MB of hostile input | < 1
 ```sh
 git clone https://github.com/alvroble/pydnssec-prover && cd pydnssec-prover
 pip install -e ".[test]"
-pytest tests/                  # unit tests, including Wycheproof
-pytest difftest/               # builds the Rust oracle and compares (needs cargo)
-python3 difftest/run.py        # per-proof table: 38 MATCH, 0 DIVERGE
+pytest tests/
+pytest difftest/
+python3 difftest/run.py
 ```
+
+`pytest tests/` runs the unit tests, Wycheproof included. `pytest difftest/` builds the Rust oracle, which needs `cargo`, and compares. `difftest/run.py` prints one line per proof: 38 MATCH, 0 DIVERGE.
 
 **Sources:** [pydnssec-prover](https://github.com/alvroble/pydnssec-prover) · [dnssec-prover](https://github.com/TheBlueMatt/dnssec-prover) · [RFC 9102](https://www.rfc-editor.org/rfc/rfc9102) · [BIP 353](https://github.com/bitcoin/bips/blob/master/bip-0353.mediawiki) · [IANA root anchors](https://data.iana.org/root-anchors/root-anchors.xml) · [Project Wycheproof](https://github.com/C2SP/wycheproof)

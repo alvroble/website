@@ -40,13 +40,12 @@ La librería es segura de usar si quien la llama hace las tres cosas de [Qué de
 
 ## Cómo se comprobó
 
-El port tiene que aceptar exactamente lo que acepta la referencia en Rust. Ni más, o un atacante tiene por dónde entrar; ni menos, o fallan pagos válidos. Así que cada prueba le da los mismos bytes a los dos y compara:
+El port tiene que aceptar exactamente lo que acepta la referencia en Rust. Ni más, o un atacante tiene por dónde entrar; ni menos, o fallan pagos válidos. Así que cada prueba les da a los dos la misma prueba y el mismo nombre y compara los resultados: el veredicto, los registros verificados y la ventana de validez.
 
 ```text
-                  ┌─▶ dnssec-prover 0.6.11 (Rust) ──┐
-  mismos bytes ───┤                                 ├─▶ ¿mismo veredicto?
-                  └─▶ pydnssec-prover (Python) ─────┘   ¿mismos registros?
-                                                        ¿misma ventana de validez?
+                 ┌─▶ dnssec-prover 0.6.11 (Rust) ───────┐
+  (proof, name) ─┤                                      ├─▶ result == result ?
+                 └─▶ pydnssec-prover (Python) ──────────┘
 ```
 
 Además, cada módulo se comparó línea a línea con su equivalente en Rust: el parser, el recorrido de la delegación, las pruebas de no existencia NSEC y NSEC3, el manejo de CNAME y DNAME, RSA y ECDSA.
@@ -111,9 +110,11 @@ Segundos para rechazar 10 MB de entrada hostil | < 1
 ```sh
 git clone https://github.com/alvroble/pydnssec-prover && cd pydnssec-prover
 pip install -e ".[test]"
-pytest tests/                  # tests unitarios, incluido Wycheproof
-pytest difftest/               # compila el oráculo en Rust y compara (necesita cargo)
-python3 difftest/run.py        # tabla por prueba: 38 MATCH, 0 DIVERGE
+pytest tests/
+pytest difftest/
+python3 difftest/run.py
 ```
+
+`pytest tests/` ejecuta los tests unitarios, incluido Wycheproof. `pytest difftest/` compila el oráculo en Rust, que necesita `cargo`, y compara. `difftest/run.py` imprime una línea por prueba: 38 MATCH, 0 DIVERGE.
 
 **Fuentes:** [pydnssec-prover](https://github.com/alvroble/pydnssec-prover) · [dnssec-prover](https://github.com/TheBlueMatt/dnssec-prover) · [RFC 9102](https://www.rfc-editor.org/rfc/rfc9102) · [BIP 353](https://github.com/bitcoin/bips/blob/master/bip-0353.mediawiki) · [Anclas raíz de IANA](https://data.iana.org/root-anchors/root-anchors.xml) · [Project Wycheproof](https://github.com/C2SP/wycheproof)
