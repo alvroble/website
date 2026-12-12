@@ -3,18 +3,108 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-11T17:39:09.299Z"
+    "last_updated": "2026-12-12T16:30:31.675Z"
   },
   "statistics": {
-    "total_contributions": 29,
+    "total_contributions": 38,
     "total_repositories": 26,
     "total_stars": 2,
     "total_forks": 2,
     "total_issues": 1,
-    "total_pull_requests": 12,
+    "total_pull_requests": 16,
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "23211000279",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-12T12:24:52Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
+    },
+    {
+      "id": "23210931047",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-12T12:23:32Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
+    },
+    {
+      "id": "23210794981",
+      "type": "WatchEvent",
+      "created_at": "2026-12-12T12:21:00Z",
+      "repo": "kkdao/btc-offgrid",
+      "repo_url": "https://github.com/kkdao/btc-offgrid",
+      "action": "started",
+      "title": "Activity",
+      "url": "https://github.com/kkdao/btc-offgrid/commit/undefined"
+    },
+    {
+      "id": "23199632830",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-12T08:39:55Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
+    },
+    {
+      "id": "23199569308",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-12T08:38:38Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
+    },
+    {
+      "id": "29875955318",
+      "type": "PushEvent",
+      "created_at": "2026-12-11T09:47:59Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/3aecf286db0d7875eb9525da4b017cf5b505f09a"
+    },
+    {
+      "id": "29875948640",
+      "type": "PushEvent",
+      "created_at": "2026-12-11T15:06:05Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/01e36bd5442ecb2037d784b72ac72319902ac42e"
+    },
+    {
+      "id": "29863919813",
+      "type": "PushEvent",
+      "created_at": "2026-12-11T15:05:18Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/5b0dbd365f58cbb42ebe894df4ad547707e701e4"
+    },
+    {
+      "id": "29829912013",
+      "type": "DeleteEvent",
+      "created_at": "2026-12-11T10:41:56Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
+    },
     {
       "id": "29823726153",
       "type": "PushEvent",
@@ -124,96 +214,6 @@
       "action": "opened",
       "title": "Activity",
       "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "23082903102",
-      "type": "PullRequestReviewEvent",
-      "created_at": "2026-12-11T09:31:12Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": "created",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "23082901634",
-      "type": "PullRequestReviewEvent",
-      "created_at": "2026-12-11T09:31:12Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": "created",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "23082140747",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-11T09:23:05Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "23030618638",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-10T23:17:32Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "23030574700",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-10T23:17:07Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "23025459845",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-10T22:24:02Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "23025429687",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-10T22:23:46Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "23023373630",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-10T22:03:25Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "23022430319",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-10T21:54:11Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
     }
   ],
   "repositories": [
@@ -324,6 +324,32 @@
       }
     ],
     "merged": [
+      {
+        "id": 6964666135,
+        "number": 9,
+        "title": "Make the signature checks accept exactly what dnssec-prover does",
+        "url": "https://github.com/alvroble/pydnssec-prover/pull/9",
+        "repo": "alvroble/pydnssec-prover",
+        "repo_url": "https://github.com/alvroble/pydnssec-prover",
+        "state": "closed",
+        "created_at": "2026-12-12T12:23:32Z",
+        "updated_at": "2026-12-12T12:24:52Z",
+        "closed_at": "2026-12-12T12:24:52Z",
+        "merged_at": "2026-12-12T12:24:52Z"
+      },
+      {
+        "id": 6962366656,
+        "number": 8,
+        "title": "Follow dnssec-prover 0.6.11: skip RRSigs from unpublished keys",
+        "url": "https://github.com/alvroble/pydnssec-prover/pull/8",
+        "repo": "alvroble/pydnssec-prover",
+        "repo_url": "https://github.com/alvroble/pydnssec-prover",
+        "state": "closed",
+        "created_at": "2026-12-12T08:38:38Z",
+        "updated_at": "2026-12-12T08:39:56Z",
+        "closed_at": "2026-12-12T08:39:56Z",
+        "merged_at": "2026-12-12T08:39:55Z"
+      },
       {
         "id": 6941309461,
         "number": 5,
@@ -583,19 +609,6 @@
         "updated_at": "2025-08-02T21:18:33Z",
         "closed_at": "2025-08-02T21:18:33Z",
         "merged_at": "2025-08-02T21:18:33Z"
-      },
-      {
-        "id": 3150773068,
-        "number": 774,
-        "title": "[l10n] Remove libraqm workarounds and enforce libraqm dependency",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/774",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2025-06-16T17:40:05Z",
-        "updated_at": "2025-07-11T09:13:33Z",
-        "closed_at": "2025-07-11T01:02:10Z",
-        "merged_at": "2025-07-11T01:02:10Z"
       }
     ],
     "closed": [
@@ -623,19 +636,6 @@
         "created_at": "2025-08-29T07:22:00Z",
         "updated_at": "2025-08-29T07:31:53Z",
         "closed_at": "2025-08-29T07:22:35Z",
-        "merged_at": null
-      },
-      {
-        "id": 3097511474,
-        "number": 762,
-        "title": "[Bugfix] Solve raw hex display of OP_RETURN for non-latin alphabets",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/762",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2025-05-28T14:01:58Z",
-        "updated_at": "2025-07-11T13:44:22Z",
-        "closed_at": "2025-07-11T13:44:21Z",
         "merged_at": null
       }
     ]
