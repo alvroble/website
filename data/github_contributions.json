@@ -3,10 +3,10 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-13T15:32:23.100Z"
+    "last_updated": "2026-12-14T16:52:40.333Z"
   },
   "statistics": {
-    "total_contributions": 64,
+    "total_contributions": 65,
     "total_repositories": 26,
     "total_stars": 2,
     "total_forks": 2,
@@ -15,6 +15,16 @@
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "30039845556",
+      "type": "DeleteEvent",
+      "created_at": "2026-12-12T19:17:38Z",
+      "repo": "alvroble/pydnssec-prover",
+      "repo_url": "https://github.com/alvroble/pydnssec-prover",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
+    },
     {
       "id": "30036804182",
       "type": "CreateEvent",
@@ -204,16 +214,6 @@
       "action": null,
       "title": "Activity",
       "url": "https://github.com/alvroble/website/commit/68c586aaa93b680fcf814f2ea12858ab79cc9012"
-    },
-    {
-      "id": "29951625192",
-      "type": "PushEvent",
-      "created_at": "2026-12-10T22:03:26Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/c28d41ad7edc80f48933d91421cf15be566878a8"
     }
   ],
   "repositories": [
