@@ -3,18 +3,48 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-23T08:20:27.702Z"
+    "last_updated": "2026-12-24T08:18:44.605Z"
   },
   "statistics": {
-    "total_contributions": 66,
+    "total_contributions": 69,
     "total_repositories": 26,
     "total_stars": 2,
     "total_forks": 2,
     "total_issues": 1,
-    "total_pull_requests": 20,
+    "total_pull_requests": 22,
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "24635708002",
+      "type": "WatchEvent",
+      "created_at": "2026-12-23T20:33:23Z",
+      "repo": "sesi-the-man/chad",
+      "repo_url": "https://github.com/sesi-the-man/chad",
+      "action": "started",
+      "title": "Activity",
+      "url": "https://github.com/sesi-the-man/chad/commit/undefined"
+    },
+    {
+      "id": "24633425397",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-23T20:14:03Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": "assigned",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
+    {
+      "id": "24633422060",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-23T20:14:03Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
     {
       "id": "24428618496",
       "type": "WatchEvent",
@@ -184,36 +214,6 @@
       "action": null,
       "title": "Activity",
       "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "29979438303",
-      "type": "PushEvent",
-      "created_at": "2026-12-12T08:24:56Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/39d8ff892bd50a941bdd38d7dffb54b1d993696a"
-    },
-    {
-      "id": "29966426605",
-      "type": "PushEvent",
-      "created_at": "2026-12-12T12:34:29Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/8751998d0cff96ea2f6a148a2bf880846ccbd953"
-    },
-    {
-      "id": "29963528811",
-      "type": "PushEvent",
-      "created_at": "2026-12-12T08:39:56Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/fd229738a4d2b24ee1213a194f5c204d7107766f"
     }
   ],
   "repositories": [
@@ -244,6 +244,19 @@
   ],
   "pull_requests": {
     "open": [
+      {
+        "id": 7226996678,
+        "number": 1,
+        "title": "Rebuild and attest official SeedSigner releases",
+        "url": "https://github.com/alvroble/seedsigner-os/pull/1",
+        "repo": "alvroble/seedsigner-os",
+        "repo_url": "https://github.com/alvroble/seedsigner-os",
+        "state": "open",
+        "created_at": "2026-12-23T20:14:03Z",
+        "updated_at": "2026-12-23T21:31:03Z",
+        "closed_at": null,
+        "merged_at": null
+      },
       {
         "id": 2751164936,
         "number": 636,
@@ -623,19 +636,6 @@
         "created_at": "2025-06-09T20:34:24Z",
         "updated_at": "2025-08-31T06:59:20Z",
         "closed_at": "2025-08-31T06:59:20Z",
-        "merged_at": null
-      },
-      {
-        "id": 3365776597,
-        "number": 1,
-        "title": "Implement comprehensive deployment solution for Hugo website",
-        "url": "https://github.com/alvroble/website/pull/1",
-        "repo": "alvroble/website",
-        "repo_url": "https://github.com/alvroble/website",
-        "state": "closed",
-        "created_at": "2025-08-29T07:22:00Z",
-        "updated_at": "2025-08-29T07:31:53Z",
-        "closed_at": "2025-08-29T07:22:35Z",
         "merged_at": null
       }
     ]
