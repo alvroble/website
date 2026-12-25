@@ -3,18 +3,98 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-24T08:18:44.605Z"
+    "last_updated": "2026-12-25T08:35:11.322Z"
   },
   "statistics": {
-    "total_contributions": 69,
+    "total_contributions": 77,
     "total_repositories": 26,
     "total_stars": 2,
     "total_forks": 2,
     "total_issues": 1,
-    "total_pull_requests": 22,
+    "total_pull_requests": 26,
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "31227870406",
+      "type": "PushEvent",
+      "created_at": "2026-12-23T20:22:39Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/7c14a8c2a25c85a757ea02d636428aaa3422e2fb"
+    },
+    {
+      "id": "31204333499",
+      "type": "PushEvent",
+      "created_at": "2026-12-23T20:14:32Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/c6c7ffb77aa487415e576fda22ae3f2c34906bd7"
+    },
+    {
+      "id": "31198958252",
+      "type": "CreateEvent",
+      "created_at": "2026-12-23T20:28:25Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
+    {
+      "id": "24721532568",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-24T10:55:26Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
+    {
+      "id": "24712287684",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-24T09:27:46Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
+    {
+      "id": "24707997587",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-24T08:47:36Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": "assigned",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
+    {
+      "id": "24707994510",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-24T08:47:36Z",
+      "repo": "alvroble/seedsigner-os",
+      "repo_url": "https://github.com/alvroble/seedsigner-os",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
+    },
+    {
+      "id": "24705982045",
+      "type": "WatchEvent",
+      "created_at": "2026-12-24T08:28:29Z",
+      "repo": "anomalyco/blood",
+      "repo_url": "https://github.com/anomalyco/blood",
+      "action": "started",
+      "title": "Activity",
+      "url": "https://github.com/anomalyco/blood/commit/undefined"
+    },
     {
       "id": "24635708002",
       "type": "WatchEvent",
@@ -134,86 +214,6 @@
       "action": null,
       "title": "Activity",
       "url": "https://github.com/alvroble/pydnssec-prover/commit/4308c46c13fc4265d76a655ccd4d55586d7b2d1f"
-    },
-    {
-      "id": "30022582980",
-      "type": "CreateEvent",
-      "created_at": "2026-12-11T09:47:07Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30019416870",
-      "type": "CreateEvent",
-      "created_at": "2026-12-11T09:23:04Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30019235825",
-      "type": "DeleteEvent",
-      "created_at": "2026-12-12T19:17:38Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30018969126",
-      "type": "CreateEvent",
-      "created_at": "2026-12-12T19:15:00Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30006026295",
-      "type": "DeleteEvent",
-      "created_at": "2026-12-12T19:17:38Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30001139263",
-      "type": "DeleteEvent",
-      "created_at": "2026-12-12T19:17:38Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "29983539658",
-      "type": "CreateEvent",
-      "created_at": "2026-12-11T10:08:51Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "29980733778",
-      "type": "CreateEvent",
-      "created_at": "2026-12-12T08:38:36Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
     }
   ],
   "repositories": [
@@ -244,19 +244,6 @@
   ],
   "pull_requests": {
     "open": [
-      {
-        "id": 7226996678,
-        "number": 1,
-        "title": "Rebuild and attest official SeedSigner releases",
-        "url": "https://github.com/alvroble/seedsigner-os/pull/1",
-        "repo": "alvroble/seedsigner-os",
-        "repo_url": "https://github.com/alvroble/seedsigner-os",
-        "state": "open",
-        "created_at": "2026-12-23T20:14:03Z",
-        "updated_at": "2026-12-23T21:31:03Z",
-        "closed_at": null,
-        "merged_at": null
-      },
       {
         "id": 2751164936,
         "number": 636,
@@ -324,6 +311,32 @@
       }
     ],
     "merged": [
+      {
+        "id": 7241389628,
+        "number": 2,
+        "title": "Allow attesting a tag before its official release",
+        "url": "https://github.com/alvroble/seedsigner-os/pull/2",
+        "repo": "alvroble/seedsigner-os",
+        "repo_url": "https://github.com/alvroble/seedsigner-os",
+        "state": "closed",
+        "created_at": "2026-12-24T08:47:36Z",
+        "updated_at": "2026-12-24T10:55:26Z",
+        "closed_at": "2026-12-24T10:55:26Z",
+        "merged_at": "2026-12-24T10:55:26Z"
+      },
+      {
+        "id": 7226996678,
+        "number": 1,
+        "title": "Rebuild and attest official SeedSigner releases",
+        "url": "https://github.com/alvroble/seedsigner-os/pull/1",
+        "repo": "alvroble/seedsigner-os",
+        "repo_url": "https://github.com/alvroble/seedsigner-os",
+        "state": "closed",
+        "created_at": "2026-12-23T20:14:03Z",
+        "updated_at": "2026-12-24T09:27:46Z",
+        "closed_at": "2026-12-24T09:27:46Z",
+        "merged_at": "2026-12-24T09:27:46Z"
+      },
       {
         "id": 6969341959,
         "number": 10,
@@ -624,21 +637,7 @@
         "merged_at": "2025-09-02T18:49:38Z"
       }
     ],
-    "closed": [
-      {
-        "id": 3131422493,
-        "number": 2,
-        "title": "Add libraqm support",
-        "url": "https://github.com/SeedSigner/buildroot/pull/2",
-        "repo": "SeedSigner/buildroot",
-        "repo_url": "https://github.com/SeedSigner/buildroot",
-        "state": "closed",
-        "created_at": "2025-06-09T20:34:24Z",
-        "updated_at": "2025-08-31T06:59:20Z",
-        "closed_at": "2025-08-31T06:59:20Z",
-        "merged_at": null
-      }
-    ]
+    "closed": []
   },
   "issues": {
     "open": [
