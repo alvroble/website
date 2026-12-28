@@ -28,6 +28,8 @@ tags = ["blood", "c", "esp32", "esp32-s3", "esp32-p4", "risc-v", "xtensa", "benc
 
 > **Blood is pre-alpha, and so are both ports.** These numbers describe two specific commits on 27 December 2026. They will change.
 
+> **Updated on 28 December:** with the next day's changes, Blood takes 1.09 times as long as C with my port. The new numbers are [at the end](#update-28-december-2026).
+
 [Blood](https://github.com/anomalyco/blood) is a new systems language with ownership checking and no garbage collector. It has no official ESP32 support, but two ports compile it to native code that links into an ESP-IDF app: [mine](https://github.com/alvroble/blood-esp), and [adonm's](https://github.com/adonm/blood/tree/xtensa-esp32s3), which targets the ESP32-S3. The question here is simple: how much slower than C is it?
 
 The code, the tables and the medians are in [blood-esp32-bench](https://github.com/alvroble/blood-esp32-bench).
@@ -116,3 +118,49 @@ One measurement misbehaved. On the P4, GCC's Mandelbrot came out 21% slow in one
 ## Would I use it?
 
 For most of a firmware, a factor of two doesn't matter, and an index bug that stops one call is better than one that corrupts memory. For hot loops over arrays, C is still clearly ahead on these chips. The two obvious fixes are in the compiler, not in the language: 32-bit index arithmetic where the target has 32-bit pointers, and cheaper calls in my port.
+
+## Update, 28 December 2026
+
+Both ports changed the next day, so I measured again. Everything above describes the versions of the 27th, and I have left it as it was.
+
+**With my port, Blood now takes 1.09 times as long as C on average, on both chips.** The day before it was 1.82 times on the P4 and 2.28 on the S3. An index out of range or an overflow still stops the call. Against C that does the same checks it is now faster: it takes 11% less time on the P4 and 21% less on the S3.
+
+Blood's time over C's, with the same clang and at `-O3`, on 27 and 28 December:
+
+| Program | ESP32-P4, mine | ESP32-S3, mine | ESP32-S3, adonm's |
+|---|---:|---:|---:|
+| Mandelbrot, `f32` | 1.00 → 1.00 | 1.07 → 1.01 | 0.98 → 0.98 |
+| SHA-256 | 1.14 → 0.98 | 1.60 → 0.99 | 1.45 → 1.45 |
+| RGB565 pixel blend | 1.47 → 1.03 | 1.60 → 1.05 | 1.87 → 1.87 |
+| Recursive Fibonacci | 1.59 → 1.45 | 2.19 → 1.50 | 2.36 → 2.36 |
+| 64-bit FNV-1a | 1.90 → 1.00 | 1.82 → 1.00 | 1.67 → 1.67 |
+| CRC-32 with a table | 1.91 → 1.00 | 1.93 → 1.08 | 1.64 → 1.64 |
+| Prime sieve | 2.05 → 0.83 | 2.86 → 0.88 | 2.52 → 2.52 |
+| Heapsort | 2.14 → 1.11 | 4.42 → 1.13 | 5.54 → 4.39 |
+| List that grows on the heap | 2.34 → 1.30 | 2.37 → 1.18 | 2.68 → 2.26 |
+| 32 × 32 matrix product, `f32` | 3.91 → 1.38 | 5.93 → 1.20 | 8.14 → 8.14 |
+| **Geometric mean** | **1.82 → 1.09** | **2.28 → 1.09** | **2.35 → 2.26** |
+
+Against ESP-IDF's GCC at `-O2`, my port is at 1.20 times on the P4 (it was 1.97) and 1.44 on the S3 (it was 3.00).
+
+### What changed in my port
+
+- **32-bit indexes.** The compiler finds the `u64` values that always fit in 32 bits and computes them in a single register.
+- **One check per loop.** Before it starts, it checks the highest index the loop can reach. If that fits, it uses a copy of the loop with no checks. If not, it checks every access as before.
+- **Cheaper calls.** A call from C costs 208 cycles on the S3 (it was 853) and 169 on the P4 (it was 717). A fault still cancels only that call.
+
+The first two go after what I pointed at above, the 64-bit indexes, and they are what closed most of the gap. I measured them together, so I don't know how much each one adds.
+
+### adonm's port
+
+adonm now loads lengths as 32 bits and compiles with `-O3` by default. Heapsort takes 21% less time and the growing list 16% less. The other programs barely change. Its calls from C are still far cheaper: 20 cycles.
+
+### What to keep in mind
+
+- **I optimized with this benchmark in view.** The changes are general, but I looked for where Blood lost time in these same programs. Other code may gain less.
+- **Fibonacci on the P4 did not improve.** Blood takes 2% longer than the day before. The ratio went down because clang's C came out 12% slower, and I have not looked into why.
+- **`-O3` now wins on both chips.** With `-Os`, Blood takes 9% longer.
+- **The size has not gone down.** The eleven functions with their runtime still take 33 to 35 KB with my port.
+- **One bug is still open.** If an error stops a call, the heap memory it had reserved is not recovered. After thousands of errors, it runs out.
+
+The boards and the method are the same. The versions are `alvroble/blood-esp` at `c823b3b` and `adonm/blood` at `5ea160d`. On the S3 I measured my port just before the changes were merged, with ESP-IDF 5.5.7. I checked that Blood's code is the same as in `c823b3b`. Every number is in [the results of 28 December](https://github.com/alvroble/blood-esp32-bench/blob/main/results/2026-12-28.md).
