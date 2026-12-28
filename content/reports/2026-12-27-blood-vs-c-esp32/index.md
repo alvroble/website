@@ -162,5 +162,6 @@ adonm now loads lengths as 32 bits and compiles with `-O3` by default. Heapsort 
 - **`-O3` now wins on both chips.** With `-Os`, Blood takes 9% longer.
 - **The size has not gone down.** The eleven functions with their runtime still take 33 to 35 KB with my port.
 - **One bug is still open.** If an error stops a call, the heap memory it had reserved is not recovered. After thousands of errors, it runs out.
+- **Fixed later the same day, after these measurements,** in [PR 8](https://github.com/alvroble/blood-esp/pull/8): the memory is recovered in the usual cases, checked on the real P4 and on an emulated S3. It is still lost if the call had already shared data or started tasks, if what fails is a task, and in a rare case of nested calls between C and Blood.
 
 The boards and the method are the same. The versions are `alvroble/blood-esp` at `c823b3b` and `adonm/blood` at `5ea160d`. On the S3 I measured my port just before the changes were merged, with ESP-IDF 5.5.7. I checked that Blood's code is the same as in `c823b3b`. Every number is in [the results of 28 December](https://github.com/alvroble/blood-esp32-bench/blob/main/results/2026-12-28.md).

@@ -162,5 +162,6 @@ adonm cargó las longitudes con 32 bits y pasó a compilar con `-O3` por defecto
 - **`-O3` gana ahora en los dos chips.** Con `-Os`, Blood tarda un 9 % más.
 - **El tamaño no ha bajado.** Las once funciones con su runtime siguen ocupando de 33 a 35 KB con mi port.
 - **Hay un fallo pendiente.** Si un error detiene una llamada, la memoria dinámica que tenía reservada no se recupera. Tras miles de errores, se agota.
+- **Corregido ese mismo día, después de medir,** en el [PR 8](https://github.com/alvroble/blood-esp/pull/8): la memoria se recupera en los casos normales, comprobado en el P4 real y en el S3 emulado. Todavía se pierde si la llamada ya había compartido datos o lanzado tareas, si lo que falla es una tarea, y en un caso raro de llamadas anidadas entre C y Blood.
 
 Las placas y el método son los mismos. Las versiones son `alvroble/blood-esp` en `c823b3b` y `adonm/blood` en `5ea160d`. En el S3 medí mi port justo antes de fusionar los cambios y con ESP-IDF 5.5.7. Comprobé que el código de Blood es el mismo que en `c823b3b`. Todos los números están en [los resultados del 28 de diciembre](https://github.com/alvroble/blood-esp32-bench/blob/main/results/2026-12-28.md).
