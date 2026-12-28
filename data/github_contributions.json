@@ -3,18 +3,198 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-27T08:12:27.940Z"
+    "last_updated": "2026-12-28T09:21:35.972Z"
   },
   "statistics": {
-    "total_contributions": 80,
-    "total_repositories": 27,
+    "total_contributions": 98,
+    "total_repositories": 28,
     "total_stars": 2,
     "total_forks": 2,
-    "total_issues": 1,
-    "total_pull_requests": 26,
+    "total_issues": 3,
+    "total_pull_requests": 35,
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "25144494326",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-28T09:18:08Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "assigned",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25144490553",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-28T09:18:08Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25137127543",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-28T08:02:15Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "31540573869",
+      "type": "CreateEvent",
+      "created_at": "2026-12-27T19:28:39Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "31531326133",
+      "type": "CreateEvent",
+      "created_at": "2026-12-27T18:18:54Z",
+      "repo": "alvroble/website",
+      "repo_url": "https://github.com/alvroble/website",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/website/commit/undefined"
+    },
+    {
+      "id": "25080377409",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-27T19:28:40Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "assigned",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25080375922",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-27T19:28:40Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "31497042753",
+      "type": "CreateEvent",
+      "created_at": "2026-12-27T14:06:20Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25076100306",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-12-27T18:30:37Z",
+      "repo": "anomalyco/blood",
+      "repo_url": "https://github.com/anomalyco/blood",
+      "action": "created",
+      "title": "[compiler] Embedded RTOS/newlib target support (working hardware PoC: xtensa-esp32s3 / ESP-IDF 5.5)",
+      "url": "https://github.com/anomalyco/blood/issues/3561"
+    },
+    {
+      "id": "25075602998",
+      "type": "PublicEvent",
+      "created_at": "2026-12-27T14:01:34Z",
+      "repo": "alvroble/blood-esp32-bench",
+      "repo_url": "https://github.com/alvroble/blood-esp32-bench",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp32-bench/commit/undefined"
+    },
+    {
+      "id": "25060834661",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-12-27T15:09:47Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "created",
+      "title": "32-bit targets: load list lengths as 32 bits (12% fewer instructions in a binary heap, patch included)",
+      "url": "https://github.com/alvroble/blood-esp/issues/2"
+    },
+    {
+      "id": "25060833886",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-12-27T15:09:47Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "created",
+      "title": "ESP-IDF: a task that used an arena loses 1 MiB when it ends",
+      "url": "https://github.com/alvroble/blood-esp/issues/1"
+    },
+    {
+      "id": "25060833016",
+      "type": "IssuesEvent",
+      "created_at": "2026-12-27T15:09:47Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "closed",
+      "title": "32-bit targets: load list lengths as 32 bits (12% fewer instructions in a binary heap, patch included)",
+      "url": "https://github.com/alvroble/blood-esp/issues/2"
+    },
+    {
+      "id": "25060832518",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-27T15:09:45Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25060823328",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-27T15:09:37Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25060822570",
+      "type": "IssuesEvent",
+      "created_at": "2026-12-27T15:09:39Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "closed",
+      "title": "ESP-IDF: a task that used an arena loses 1 MiB when it ends",
+      "url": "https://github.com/alvroble/blood-esp/issues/1"
+    },
+    {
+      "id": "25056106457",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-27T14:06:40Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25055269228",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-27T13:55:13Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
     {
       "id": "31421849254",
       "type": "PushEvent",
@@ -34,186 +214,6 @@
       "action": "created",
       "title": "[compiler] Embedded RTOS/newlib target support (working hardware PoC: xtensa-esp32s3 / ESP-IDF 5.5)",
       "url": "https://github.com/anomalyco/blood/issues/3561"
-    },
-    {
-      "id": "24890402308",
-      "type": "PublicEvent",
-      "created_at": "2026-12-24T10:44:29Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "31227870406",
-      "type": "PushEvent",
-      "created_at": "2026-12-23T20:22:39Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/7c14a8c2a25c85a757ea02d636428aaa3422e2fb"
-    },
-    {
-      "id": "31204333499",
-      "type": "PushEvent",
-      "created_at": "2026-12-23T20:14:32Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/c6c7ffb77aa487415e576fda22ae3f2c34906bd7"
-    },
-    {
-      "id": "31198958252",
-      "type": "CreateEvent",
-      "created_at": "2026-12-23T20:28:25Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24721532568",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-24T10:55:26Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24712287684",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-24T09:27:46Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24707997587",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-24T08:47:36Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": "assigned",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24707994510",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-24T08:47:36Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24705982045",
-      "type": "WatchEvent",
-      "created_at": "2026-12-24T08:28:29Z",
-      "repo": "anomalyco/blood",
-      "repo_url": "https://github.com/anomalyco/blood",
-      "action": "started",
-      "title": "Activity",
-      "url": "https://github.com/anomalyco/blood/commit/undefined"
-    },
-    {
-      "id": "24635708002",
-      "type": "WatchEvent",
-      "created_at": "2026-12-23T20:33:23Z",
-      "repo": "sesi-the-man/chad",
-      "repo_url": "https://github.com/sesi-the-man/chad",
-      "action": "started",
-      "title": "Activity",
-      "url": "https://github.com/sesi-the-man/chad/commit/undefined"
-    },
-    {
-      "id": "24633425397",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-23T20:14:03Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": "assigned",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24633422060",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-23T20:14:03Z",
-      "repo": "alvroble/seedsigner-os",
-      "repo_url": "https://github.com/alvroble/seedsigner-os",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/seedsigner-os/commit/undefined"
-    },
-    {
-      "id": "24428618496",
-      "type": "WatchEvent",
-      "created_at": "2026-12-22T15:24:55Z",
-      "repo": "bootdsc/Fastwave-Eink-Driver",
-      "repo_url": "https://github.com/bootdsc/Fastwave-Eink-Driver",
-      "action": "started",
-      "title": "Activity",
-      "url": "https://github.com/bootdsc/Fastwave-Eink-Driver/commit/undefined"
-    },
-    {
-      "id": "30039845556",
-      "type": "DeleteEvent",
-      "created_at": "2026-12-12T19:17:38Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30036804182",
-      "type": "CreateEvent",
-      "created_at": "2026-12-12T18:44:34Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30031898086",
-      "type": "DeleteEvent",
-      "created_at": "2026-12-12T19:17:37Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/undefined"
-    },
-    {
-      "id": "30031740951",
-      "type": "PushEvent",
-      "created_at": "2026-12-12T19:16:16Z",
-      "repo": "alvroble/pydnssec-prover",
-      "repo_url": "https://github.com/alvroble/pydnssec-prover",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/pydnssec-prover/commit/92ab98119e6138c413359de4fa9a342b1127ad45"
-    },
-    {
-      "id": "30031137095",
-      "type": "PushEvent",
-      "created_at": "2026-12-12T12:37:22Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/a2cccfdcedd9dab3f7154edcd948815c8f03f686"
     }
   ],
   "repositories": [
@@ -244,6 +244,19 @@
   ],
   "pull_requests": {
     "open": [
+      {
+        "id": 7328379766,
+        "number": 6,
+        "title": "esp32s3: compile with ESP-IDF's own Clang 19",
+        "url": "https://github.com/alvroble/blood-esp/pull/6",
+        "repo": "alvroble/blood-esp",
+        "repo_url": "https://github.com/alvroble/blood-esp",
+        "state": "open",
+        "created_at": "2026-12-28T09:18:08Z",
+        "updated_at": "2026-12-28T09:18:10Z",
+        "closed_at": null,
+        "merged_at": null
+      },
       {
         "id": 2751164936,
         "number": 636,
@@ -311,6 +324,45 @@
       }
     ],
     "merged": [
+      {
+        "id": 7315886670,
+        "number": 5,
+        "title": "ESP-IDF: make a C call into Blood cheaper",
+        "url": "https://github.com/alvroble/blood-esp/pull/5",
+        "repo": "alvroble/blood-esp",
+        "repo_url": "https://github.com/alvroble/blood-esp",
+        "state": "closed",
+        "created_at": "2026-12-27T19:28:40Z",
+        "updated_at": "2026-12-28T08:02:16Z",
+        "closed_at": "2026-12-28T08:02:16Z",
+        "merged_at": "2026-12-28T08:02:15Z"
+      },
+      {
+        "id": 7311020109,
+        "number": 4,
+        "title": "ESP-IDF: load container lengths as 32 bits",
+        "url": "https://github.com/alvroble/blood-esp/pull/4",
+        "repo": "alvroble/blood-esp",
+        "repo_url": "https://github.com/alvroble/blood-esp",
+        "state": "closed",
+        "created_at": "2026-12-27T14:06:40Z",
+        "updated_at": "2026-12-27T15:09:45Z",
+        "closed_at": "2026-12-27T15:09:45Z",
+        "merged_at": "2026-12-27T15:09:45Z"
+      },
+      {
+        "id": 7310853747,
+        "number": 3,
+        "title": "ESP-IDF: free a task's arena when it ends",
+        "url": "https://github.com/alvroble/blood-esp/pull/3",
+        "repo": "alvroble/blood-esp",
+        "repo_url": "https://github.com/alvroble/blood-esp",
+        "state": "closed",
+        "created_at": "2026-12-27T13:55:13Z",
+        "updated_at": "2026-12-27T15:09:37Z",
+        "closed_at": "2026-12-27T15:09:37Z",
+        "merged_at": "2026-12-27T15:09:37Z"
+      },
       {
         "id": 7241389628,
         "number": 2,
@@ -583,58 +635,6 @@
         "updated_at": "2025-11-24T22:03:02Z",
         "closed_at": "2025-08-29T07:38:04Z",
         "merged_at": "2025-08-29T07:38:04Z"
-      },
-      {
-        "id": 3274377144,
-        "number": 796,
-        "title": "[Refactor] Enable auto-detection of screenshot generator renderer",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/796",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2025-07-29T17:11:10Z",
-        "updated_at": "2025-10-23T19:21:19Z",
-        "closed_at": "2025-10-23T19:21:19Z",
-        "merged_at": "2025-10-23T19:21:19Z"
-      },
-      {
-        "id": 3036199337,
-        "number": 750,
-        "title": "[Bugfix] Remove unnecessary sleep time in `toast.py` to speed up Screenshot Generator",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/750",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2025-05-02T14:41:22Z",
-        "updated_at": "2025-10-20T01:42:39Z",
-        "closed_at": "2025-10-20T01:42:39Z",
-        "merged_at": "2025-10-20T01:42:39Z"
-      },
-      {
-        "id": 3223142162,
-        "number": 787,
-        "title": "[l10n] Add logger message in Controller if libraqm not supported",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/787",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2025-07-11T14:33:33Z",
-        "updated_at": "2025-09-05T20:19:58Z",
-        "closed_at": "2025-09-05T20:19:58Z",
-        "merged_at": "2025-09-05T20:19:58Z"
-      },
-      {
-        "id": 3146052270,
-        "number": 91,
-        "title": "[Enhancement] Add libraqm support for RTL languages",
-        "url": "https://github.com/SeedSigner/seedsigner-os/pull/91",
-        "repo": "SeedSigner/seedsigner-os",
-        "repo_url": "https://github.com/SeedSigner/seedsigner-os",
-        "state": "closed",
-        "created_at": "2025-06-14T11:45:13Z",
-        "updated_at": "2025-09-02T18:49:38Z",
-        "closed_at": "2025-09-02T18:49:38Z",
-        "merged_at": "2025-09-02T18:49:38Z"
       }
     ],
     "closed": []
