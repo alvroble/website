@@ -42,7 +42,7 @@ Eso demuestra que puede seguir las mismas reglas. No demuestra que sea mejor. Es
 - **Acepta las mismas órdenes:** JSON-RPC, `bitcoin-cli` y plantillas de bloque para mineros.
 - **Tiene cartera:** descriptores, los cuatro tipos de dirección, multifirma, PSBT y aumento de comisión.
 
-Son unas 28.700 líneas de Blood sin contar las pruebas. Las firmas no están entre ellas: las comprueba `libsecp256k1`, la misma biblioteca en C que usa Bitcoin Core.
+Son unas 29.000 líneas de Blood, sin contar las pruebas ni la base de datos, que es la que trae Blood con algunos cambios. Las firmas no están entre ellas: las comprueba `libsecp256k1`, la misma biblioteca en C que usa Bitcoin Core.
 
 ## Qué mejora Blood
 
@@ -69,17 +69,17 @@ Tiene límites. La propia documentación de Blood dice que su comprobador de pro
 
 ### Los errores con números paran el programa
 
-Blood comprueba cada índice y cada suma, resta y multiplicación de enteros, también en las versiones optimizadas. En C++, un entero sin signo que se desborda vuelve a cero y el programa sigue.
+Blood comprueba cada índice y cada suma, resta y multiplicación de enteros, también en las versiones optimizadas, salvo que una función pida lo contrario. En C++, un entero sin signo que se desborda vuelve a cero y el programa sigue.
 
 [CVE-2026-117346](https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/) enseña la diferencia. Bitcoin Core guardaba las posiciones de sus archivos de deshacer en números de 32 bits. Pasados los 4 GiB, la posición volvía al principio y los datos nuevos podían escribirse encima de los antiguos.
 
-El port tiene el mismo límite de 32 bits. Llevé un archivo de deshacer hasta los 4 GiB y pasó esto:
+El port tenía el mismo límite de 32 bits hasta este informe. Llevé un archivo de deshacer hasta los 4 GiB y pasó esto:
 
 ```text
 blood trap: integer_overflow in chain:chain.files_note at lib/chain/files.blood:44
 ```
 
-Se para antes de escribir encima de nada. Es mejor que un archivo dañado, pero sigue siendo un nodo que se para, y Bitcoin Core v32.2 ya ha arreglado la causa usando posiciones de 64 bits. Hoy, en esto va por delante Bitcoin Core.
+Se paró antes de escribir encima de nada. Es mejor que un archivo dañado, pero sigue siendo un nodo que se para. El lenguaje limitó el daño, pero no evitó el error. Bitcoin Core v32.2 ya había arreglado la causa con posiciones de 64 bits, y ahora [el port también](https://github.com/alvroble/bitcoin-blood/commit/ec44543).
 
 Las conversiones entre tipos de enteros no se comprueban: en Blood, un número que no cabe se recorta sin avisar.
 
@@ -116,14 +116,23 @@ Los otros 25 tratan sobre todo de gastar demasiada memoria o procesador, o de l�
 
 ## ¿Es más rápido?
 
-**[PENDIENTE: velocidad frente a Bitcoin Core v32.2 en el mismo ordenador, con los mismos bloques y opciones, cuando acabe el trabajo de repartir la validación entre más núcleos. Si no se mide, este apartado lo dirá.]**
+En mainnet no lo sé: nadie los ha comparado ahí. Lo que hay por ahora es una prueba pequeña con bloques inventados, en la que el port no fue más lento:
+
+| Cadena | Port | Bitcoin Core v32.2 |
+|---|---:|---:|
+| 346 bloques, 1,35 millones de monedas que caben en la caché | 12,4 s | 15,6 s |
+| 881 bloques, 21 millones de monedas que no caben | 33,9 s | 71,2 s |
+
+Es el tiempo que tardan en validar los mismos bloques desde el disco en una máquina virtual de cuatro núcleos, con las mismas opciones y comprobando todos los scripts. Bitcoin Core se compiló con `-O2`, y su tiempo de la segunda fila es de una sola pasada.
+
+Esto no hace al port más rápido que Bitcoin Core. Es un solo equipo y todos los pagos son iguales, mientras que en mainnet los hay de todo tipo. Tampoco dice cuánto aporta el lenguaje: solo con cambios en la base de datos y [repartiendo el trabajo entre más hilos](https://github.com/alvroble/bitcoin-blood/commit/42be387), el port pasó de 50,9 a 33,9 segundos en la segunda fila. El método y la herramienta están en el [README](https://github.com/alvroble/bitcoin-blood#speed).
 
 ## Cómo se ha comprobado
 
-- **Redes públicas:** signet hasta el bloque 320.000, testnet4 hasta el 150.000 y mainnet hasta el 965.000, comprobando todos los scripts. En las tres, el hash del bloque y el de las monedas sin gastar coinciden con los que trae el código de Bitcoin Core.
-- **Las pruebas de Bitcoin Core:** pasan 131 de sus 279 scripts de pruebas funcionales, sin cambiar las pruebas. No se comprueba lo que buscan en el registro de Bitcoin Core. **[PENDIENTE: confirmar con la versión final.]**
-- **Casos al azar:** dos herramientas inventan scripts, transacciones y bloques y comparan lo que responden los dos programas. **[PENDIENTE: número de casos y de diferencias.]**
-- **Sus propias pruebas:** pasan las 126 en Linux, en el [commit 77fb977](https://github.com/alvroble/bitcoin-blood/commit/77fb977).
+- **Redes públicas:** signet hasta el bloque 320.000, testnet4 hasta el 150.000 y mainnet hasta el 965.000, comprobando todos los scripts. En las tres, el hash del bloque y el de las monedas sin gastar coinciden con los que trae el código de Bitcoin Core. Estas sincronizaciones son anteriores a los últimos cambios en la base de datos y los hilos, y no se han repetido.
+- **Las pruebas de Bitcoin Core:** pasan 131 de sus 279 scripts de pruebas funcionales, sin cambiar las pruebas. No se comprueba lo que buscan en el registro de Bitcoin Core, así que quedan fuera 621 comprobaciones.
+- **Casos al azar:** dos herramientas inventan scripts, transacciones y bloques y comparan lo que responden los dos programas. No hubo diferencias en un millón de scripts y transacciones ni en 8.000 bloques.
+- **Sus propias pruebas:** pasan las 130 en Linux, en el [commit ea380ee](https://github.com/alvroble/bitcoin-blood/commit/ea380ee).
 
 Nada de esto demuestra que los dos programas coincidan siempre. Demuestra que no queda ninguna diferencia en lo que se ha comparado.
 
