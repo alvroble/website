@@ -3,7 +3,7 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-29T09:06:11.903Z"
+    "last_updated": "2026-12-30T08:59:01.632Z"
   },
   "statistics": {
     "total_contributions": 100,
@@ -11,10 +11,70 @@
     "total_stars": 2,
     "total_forks": 2,
     "total_issues": 3,
-    "total_pull_requests": 37,
+    "total_pull_requests": 33,
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "25418754246",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-12-30T08:26:58Z",
+      "repo": "anomalyco/blood",
+      "repo_url": "https://github.com/anomalyco/blood",
+      "action": "created",
+      "title": "[compiler] Embedded RTOS/newlib target support (working hardware PoC: xtensa-esp32s3 / ESP-IDF 5.5)",
+      "url": "https://github.com/anomalyco/blood/issues/3561"
+    },
+    {
+      "id": "31722626957",
+      "type": "CreateEvent",
+      "created_at": "2026-12-28T12:34:36Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "31704611124",
+      "type": "PushEvent",
+      "created_at": "2026-12-28T15:04:24Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/bc7f12054dfcea15c0659b472ccf305b1574edea"
+    },
+    {
+      "id": "31691256614",
+      "type": "CreateEvent",
+      "created_at": "2026-12-28T09:18:07Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "31688388588",
+      "type": "PushEvent",
+      "created_at": "2026-12-28T08:10:49Z",
+      "repo": "alvroble/blood-esp32-bench",
+      "repo_url": "https://github.com/alvroble/blood-esp32-bench",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp32-bench/commit/54feff6baab41ad7ca3cd8459773f134e94ecd82"
+    },
+    {
+      "id": "31670222850",
+      "type": "PushEvent",
+      "created_at": "2026-12-28T11:36:46Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": null,
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/406c154696759e8c0a6c60aae5a099c75991d129"
+    },
     {
       "id": "31663808208",
       "type": "PushEvent",
@@ -152,66 +212,6 @@
       "repo": "alvroble/blood-esp",
       "repo_url": "https://github.com/alvroble/blood-esp",
       "action": "assigned",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "25166280197",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T12:53:36Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "25158476733",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T11:36:48Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "25158470547",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T11:36:45Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "31567517712",
-      "type": "PushEvent",
-      "created_at": "2026-12-27T18:24:16Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/c58f095c8b993ca474fb6c69852dd2dcd5d26ce6"
-    },
-    {
-      "id": "25146894624",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T09:37:03Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "assigned",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "25146432272",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T09:37:03Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "opened",
       "title": "Activity",
       "url": "https://github.com/alvroble/blood-esp/commit/undefined"
     }
