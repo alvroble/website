@@ -3,18 +3,88 @@
     "username": "alvroble",
     "profile_url": "https://github.com/alvroble",
     "avatar_url": "https://avatars.githubusercontent.com/u/50918598?v=4",
-    "last_updated": "2026-12-30T08:59:01.632Z"
+    "last_updated": "2026-12-31T08:57:42.678Z"
   },
   "statistics": {
     "total_contributions": 100,
     "total_repositories": 29,
-    "total_stars": 2,
+    "total_stars": 3,
     "total_forks": 2,
-    "total_issues": 3,
-    "total_pull_requests": 33,
+    "total_issues": 2,
+    "total_pull_requests": 38,
     "total_commits": 0
   },
   "recent_activity": [
+    {
+      "id": "25500591732",
+      "type": "IssueCommentEvent",
+      "created_at": "2026-12-30T21:32:07Z",
+      "repo": "anomalyco/blood",
+      "repo_url": "https://github.com/anomalyco/blood",
+      "action": "created",
+      "title": "[compiler] Embedded RTOS/newlib target support (working hardware PoC: xtensa-esp32s3 / ESP-IDF 5.5)",
+      "url": "https://github.com/anomalyco/blood/issues/3561"
+    },
+    {
+      "id": "25496604387",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-30T20:51:00Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25496541341",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-30T20:50:23Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "merged",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25495964019",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-30T20:44:31Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "assigned",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25495961438",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-30T20:44:31Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25494224177",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-30T20:26:45Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "assigned",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
+    {
+      "id": "25494192513",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-30T20:26:45Z",
+      "repo": "alvroble/blood-esp",
+      "repo_url": "https://github.com/alvroble/blood-esp",
+      "action": "opened",
+      "title": "Activity",
+      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
+    },
     {
       "id": "25418754246",
       "type": "IssueCommentEvent",
@@ -144,76 +214,6 @@
       "action": "assigned",
       "title": "Activity",
       "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "25220959767",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T21:11:22Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": "opened",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/undefined"
-    },
-    {
-      "id": "25219760557",
-      "type": "PublicEvent",
-      "created_at": "2026-12-27T07:11:48Z",
-      "repo": "alvroble/bitcoin-blood",
-      "repo_url": "https://github.com/alvroble/bitcoin-blood",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/bitcoin-blood/commit/undefined"
-    },
-    {
-      "id": "31607105694",
-      "type": "PushEvent",
-      "created_at": "2026-12-28T15:15:05Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/24486cadd73f0a99b4ace6756e41775014f112a0"
-    },
-    {
-      "id": "31605570052",
-      "type": "PushEvent",
-      "created_at": "2026-12-28T15:05:21Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/0cdef8f44354805be314e7a97efe111264eaef4e"
-    },
-    {
-      "id": "25180728614",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T15:04:23Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "merged",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
-    },
-    {
-      "id": "31584066639",
-      "type": "PushEvent",
-      "created_at": "2026-12-28T14:24:42Z",
-      "repo": "alvroble/website",
-      "repo_url": "https://github.com/alvroble/website",
-      "action": null,
-      "title": "Activity",
-      "url": "https://github.com/alvroble/website/commit/8869f29b282c41c59d5df0a98ec756d34702bfe1"
-    },
-    {
-      "id": "25166281490",
-      "type": "PullRequestEvent",
-      "created_at": "2026-12-28T12:53:36Z",
-      "repo": "alvroble/blood-esp",
-      "repo_url": "https://github.com/alvroble/blood-esp",
-      "action": "assigned",
-      "title": "Activity",
-      "url": "https://github.com/alvroble/blood-esp/commit/undefined"
     }
   ],
   "repositories": [
@@ -311,6 +311,32 @@
       }
     ],
     "merged": [
+      {
+        "id": 7395166106,
+        "number": 10,
+        "title": "ESP32-P4: let Blood's tasks use both cores",
+        "url": "https://github.com/alvroble/blood-esp/pull/10",
+        "repo": "alvroble/blood-esp",
+        "repo_url": "https://github.com/alvroble/blood-esp",
+        "state": "closed",
+        "created_at": "2026-12-30T20:44:31Z",
+        "updated_at": "2026-12-30T20:51:00Z",
+        "closed_at": "2026-12-30T20:51:00Z",
+        "merged_at": "2026-12-30T20:51:00Z"
+      },
+      {
+        "id": 7394808363,
+        "number": 9,
+        "title": "Update the port to Blood 0.0.28",
+        "url": "https://github.com/alvroble/blood-esp/pull/9",
+        "repo": "alvroble/blood-esp",
+        "repo_url": "https://github.com/alvroble/blood-esp",
+        "state": "closed",
+        "created_at": "2026-12-30T20:26:45Z",
+        "updated_at": "2026-12-30T20:50:23Z",
+        "closed_at": "2026-12-30T20:50:23Z",
+        "merged_at": "2026-12-30T20:50:23Z"
+      },
       {
         "id": 7332488633,
         "number": 8,
@@ -609,32 +635,6 @@
         "updated_at": "2026-09-22T20:39:11Z",
         "closed_at": "2026-09-22T20:39:07Z",
         "merged_at": "2026-09-22T20:39:07Z"
-      },
-      {
-        "id": 3892477249,
-        "number": 871,
-        "title": "Bump Pillow version to 10.3.0",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/871",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2026-02-03T17:57:41Z",
-        "updated_at": "2026-02-19T01:51:05Z",
-        "closed_at": "2026-02-19T01:50:27Z",
-        "merged_at": "2026-02-19T01:50:27Z"
-      },
-      {
-        "id": 3477919789,
-        "number": 815,
-        "title": "[fix] Transaction handling when PSBT does not contain wallet fingerprint",
-        "url": "https://github.com/SeedSigner/seedsigner/pull/815",
-        "repo": "SeedSigner/seedsigner",
-        "repo_url": "https://github.com/SeedSigner/seedsigner",
-        "state": "closed",
-        "created_at": "2025-10-02T15:15:20Z",
-        "updated_at": "2025-12-16T02:32:13Z",
-        "closed_at": "2025-12-16T02:32:13Z",
-        "merged_at": "2025-12-16T02:32:13Z"
       }
     ],
     "closed": []
